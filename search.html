@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Пошук — Українські прізвища</title>
+    <title>Пошук — Походження українських прізвищ</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="search.css">
     <script>
@@ -15,35 +15,25 @@
     </script>
 </head>
 <body class="search-page">
-    <header>
-        <div class="header-bar">
-            <h1>Українські прізвища та їхній розподіл</h1>
-            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Перемкнути тему оформлення">
-                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-        </div>
-        <nav>
-            <a href="search.html" class="active">Пошук</a>
-            <a href="index.html#map">Карта</a>
-            <a href="history.html">Історія</a>
-            <a href="compare.html">Порівняння</a>
-        </nav>
-    </header>
+    <button id="themeToggle" class="theme-toggle theme-float" type="button" aria-label="Перемкнути тему оформлення">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    </button>
 
     <main class="finder-wrap">
+        <p class="finder-intro">Цей сайт допомагає дізнатися, звідки походить українське прізвище. Введіть своє прізвище, і сайт покаже на карті України, наскільки воно поширене в різних областях, а також розповість про його походження, тип і суфікс. Так ви побачите, що ховається за прізвищем: ремесло предків, чиєсь ім’я чи прикмета, — і зможете порівняти його зі 100 найпоширенішими прізвищами країни.</p>
         <form class="finder" id="finderForm" autocomplete="off" novalidate>
             <div class="search-input-wrap">
                 <input id="finderInput" class="finder-input" type="text" placeholder="Введіть прізвище" autocomplete="off" aria-label="Прізвище">
@@ -63,7 +53,7 @@
             <div class="finder-cards">
                 <a class="finder-card" href="index.html#map">
                     <strong>Карта</strong>
-                    <span>Розподіл прізвищ по областях України</span>
+                    <span>Поширення прізвищ по областях України</span>
                 </a>
                 <a class="finder-card" href="history.html">
                     <strong>Історія</strong>
