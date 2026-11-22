@@ -754,7 +754,7 @@
         renderDetail();
     }
 
-    /* ---------- 7. Сучасність + вікторина ---------- */
+    /* ---------- 7. Сучасність ---------- */
 
     const MODERN_CARDS = [
         { ico: "1991", title: "Повернення автентичності", text: "Після 1991 року люди звертаються до органів реєстрації, щоб повернути історичну форму прізвища, замінюючи -ов, -ев на -енко, -ук, -чук." },
@@ -771,115 +771,6 @@
                 <h3>${card.title}</h3>
                 <p>${card.text}</p>
             </div>`).join("");
-    }
-
-    function buildQuestions() {
-        const questions = [
-            {
-                q: "Що спочатку означав суфікс -енко?",
-                options: ["Місце походження", "Син, нащадок", "Ремісник"],
-                answer: 1,
-                why: "Іваненко — «син Івана». Згодом суфікс утратив зменшувальний відтінок."
-            },
-            {
-                q: "Коли почалося відродження автентичних форм прізвищ?",
-                options: ["Після 1917 року", "Після 1945 року", "Після 1991 року"],
-                answer: 2,
-                why: "Після відновлення незалежності люди почали повертати первісні форми прізвищ."
-            },
-            {
-                q: "Які суфікси типові для Заходу України?",
-                options: ["-ов, -ев, -ін", "-ук, -чук, -юк", "-енко"],
-                answer: 1,
-                why: "На Заході й Правобережжі частіше зустрічаються -ук, -чук, -юк, а на Лівобережжі — -енко."
-            }
-        ];
-
-        if (surnames.length) {
-            const top = surnames
-                .map((item) => ({ name: item.surname, count: toNumber(item.count) }))
-                .sort((a, b) => b.count - a.count)[0];
-            const pool = ["Шевченко", "Мельник", "Коваленко", "Бойко"];
-            if (!pool.includes(top.name)) {
-                pool[0] = top.name;
-            }
-            questions.push({
-                q: "Яке прізвище найпоширеніше в Україні за даними «Рідні»?",
-                options: pool,
-                answer: pool.indexOf(top.name),
-                why: `${top.name} — ${formatNumber(top.count)} носіїв.`
-            });
-        }
-
-        return questions;
-    }
-
-    function initQuiz() {
-        const host = $("#quiz");
-        const questions = buildQuestions();
-        let index = 0;
-        let score = 0;
-
-        function renderQuestion() {
-            const item = questions[index];
-            host.innerHTML = `
-                <div class="quiz-progress"><span style="width:${(index / questions.length) * 100}%"></span></div>
-                <p class="quiz-q">${index + 1}/${questions.length}. ${item.q}</p>
-                <div class="opts">
-                    ${item.options.map((option, i) => `<button type="button" class="opt" data-i="${i}">${option}</button>`).join("")}
-                </div>
-                <div class="quiz-feedback" aria-live="polite"></div>
-                <div class="quiz-actions"></div>`;
-        }
-
-        function renderResult() {
-            host.innerHTML = `
-                <div class="quiz-progress"><span style="width:100%"></span></div>
-                <p class="score">Ваш результат: ${score} із ${questions.length}</p>
-                <p>${score === questions.length ? "Чудово — ви справжній знавець прізвищ!" : "Перегляньте блоки вище й спробуйте ще раз."}</p>
-                <div class="quiz-actions"><button type="button" class="btn" data-action="restart">Пройти ще раз</button></div>`;
-        }
-
-        host.addEventListener("click", (event) => {
-            const option = event.target.closest(".opt");
-            const action = event.target.closest("[data-action]");
-
-            if (action && action.dataset.action === "restart") {
-                index = 0;
-                score = 0;
-                renderQuestion();
-                return;
-            }
-
-            if (action && action.dataset.action === "next") {
-                index += 1;
-                if (index < questions.length) {
-                    renderQuestion();
-                } else {
-                    renderResult();
-                }
-                return;
-            }
-
-            if (option && !option.disabled) {
-                const item = questions[index];
-                const picked = Number(option.dataset.i);
-                const buttons = $$(".opt", host);
-                buttons.forEach((button) => {
-                    button.disabled = true;
-                });
-                buttons[item.answer].classList.add("correct");
-                if (picked === item.answer) {
-                    score += 1;
-                } else {
-                    option.classList.add("wrong");
-                }
-                $(".quiz-feedback", host).textContent = (picked === item.answer ? "Правильно! " : "Не зовсім. ") + item.why;
-                $(".quiz-actions", host).innerHTML = `<button type="button" class="btn" data-action="next">${index + 1 < questions.length ? "Далі" : "Результат"}</button>`;
-            }
-        });
-
-        renderQuestion();
     }
 
     /* ---------- поява блоків і підсвічування кроку ---------- */
@@ -923,6 +814,5 @@
     initEpochs();
     initTiles();
     initModern();
-    initQuiz();
     initScrollEffects();
 })();
