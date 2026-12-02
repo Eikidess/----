@@ -1,23 +1,24 @@
-/* Сторінка пошуку: рядок пошуку по центру на напівпрозорому тлі з місцями України. */
+/* Стартова сторінка «Пошук»: рядок пошуку по центру на напівпрозорому фоні-картині. */
 
 .search-page {
     position: relative;
     min-height: 100vh;
 }
 
+/* Фон — окремий шар, щоб його прозорість не впливала на вміст сторінки. */
 .search-page::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: url("images/ukraine-places.svg") center bottom / cover no-repeat;
-    opacity: 0.32;
+    background: url("../images/background.webp") center 70% / cover no-repeat;
+    opacity: 0.4;
     pointer-events: none;
 }
 
 :root[data-theme="dark"] .search-page::before {
-    opacity: 0.2;
-    filter: saturate(0.75) brightness(0.8);
+    opacity: 0.22;
+    filter: saturate(0.8) brightness(0.8);
 }
 
 .theme-float {
@@ -127,10 +128,6 @@
     top: calc(100% + 8px);
     max-height: 380px;
     border-radius: 18px;
-}
-
-.suggestions-list li.active {
-    background: var(--insight-bg);
 }
 
 .finder-msg {

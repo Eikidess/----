@@ -1,0 +1,6 @@
+# Локальні налаштування інструментів і тимчасові файли
+.claude/
+.vscode/*
+!.vscode/extensions.json
+Thumbs.db
+.DS_Store

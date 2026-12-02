@@ -1,4 +1,4 @@
-/* Спільні стилі сторінок «Історія» та «Порівняння». Підключається після style.css. */
+/* Спільні стилі сторінок «Історія» та «Порівняння». Підключається після base.css. */
 
 :root {
     --accent: #2563eb;
@@ -927,6 +927,7 @@ button.legend-item {
     filter: brightness(1.12);
 }
 
+/* Класи dim-* додає compare.js, коли в легенді обрано одну групу. */
 .stack-bar.dim-names .seg:not([data-cat="names"]),
 .stack-bar.dim-professions .seg:not([data-cat="professions"]),
 .stack-bar.dim-nicknames .seg:not([data-cat="nicknames"]),

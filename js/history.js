@@ -1,24 +1,12 @@
+/**
+ * Сторінка «Історія»: сім інтерактивних блоків про походження українських прізвищ
+ * (імена слов'ян, перехід до прізвищ, конструктор, карта суфіксів, епохи, образи, сучасність).
+ * Дані та допоміжні функції беруться зі спільного об'єкта Site (js/utils.js).
+ */
 (function () {
     "use strict";
 
-    const $ = (selector, root = document) => root.querySelector(selector);
-    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-
-    const surnames = Array.isArray(window.surnamesData) ? window.surnamesData : [];
-    const REGION_NAMES = window.REGION_NAMES || {};
-
-    function toNumber(countText) {
-        return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
-    }
-
-    function formatNumber(value) {
-        return value.toLocaleString("uk-UA");
-    }
-
-    function formatPercent(fraction) {
-        return (fraction * 100).toFixed(1).replace(".", ",");
-    }
-
+    const { $, $$, surnames, regionNames, formatNumber, formatPercent, buildRankIndex, currentTheme, loadMap } = window.Site;
     /* Універсальні «вкладки»: ряд кнопок і панель, що змінюється при виборі. */
     function makeTabs(host, tabs, renderPanel) {
         host.innerHTML = '<div class="chips" role="tablist"></div><div class="tab-panel" aria-live="polite"></div>';
@@ -393,18 +381,20 @@
         { id: "none", label: "Без суфікса", suffixes: ["Без суфікса"], info: "Короткі прізвища лише з основою: Коваль, Бондар, Вовк, Мороз. Вони найближчі до слова, від якого походять." }
     ];
 
+    /** Частка носіїв прізвищ із суфіксами групи серед усіх носіїв топ-100 у кожній області. */
     function computeShares(group) {
         const totals = {};
         const part = {};
         surnames.forEach((item) => {
             const inGroup = group.suffixes.includes(item.suffix);
-            Object.entries(item.regions || {}).forEach(([regionId, value]) => {
+            Object.entries(item.regions).forEach(([regionId, value]) => {
                 totals[regionId] = (totals[regionId] || 0) + value;
                 if (inGroup) {
                     part[regionId] = (part[regionId] || 0) + value;
                 }
             });
         });
+
         const shares = {};
         Object.keys(totals).forEach((regionId) => {
             shares[regionId] = (part[regionId] || 0) / totals[regionId];
@@ -412,10 +402,7 @@
         return shares;
     }
 
-    function currentTheme() {
-        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-    }
-
+    /** Кольорова шкала карти (від меншої частки до більшої) залежить від теми. */
     function rampColors() {
         return currentTheme() === "dark"
             ? { from: [30, 45, 74], to: [96, 165, 250] }
@@ -425,16 +412,6 @@
     function ramp(t) {
         const { from, to } = rampColors();
         const rgb = from.map((channel, i) => Math.round(channel + (to[i] - channel) * t));
-        return `rgb(${rgb.join(", ")})`;
-    }
-
-    function darken(color, amount) {
-        const match = color.match(/rgba?\(([^)]+)\)/);
-        if (!match) {
-            return color;
-        }
-        const parts = match[1].split(",").map((part) => parseFloat(part));
-        const rgb = parts.slice(0, 3).map((channel) => Math.max(0, Math.round(channel * (1 - amount))));
         return `rgb(${rgb.join(", ")})`;
     }
 
@@ -457,27 +434,10 @@
             .map((item) => `<button type="button" class="chip" data-id="${item.id}">${item.label}</button>`)
             .join("");
 
-        function applyMapStyle() {
-            const doc = mapObject.contentDocument;
-            const style = doc && doc.getElementById("history-map-style");
-            if (!style) {
-                return;
-            }
-            const dark = currentTheme() === "dark";
-            style.textContent = `
-                path[id^="UA-"] {
-                    fill: ${dark ? "#25344d" : "#e8edf5"};
-                    stroke: ${dark ? "#5b7291" : "#6f7d8f"};
-                    stroke-width: 1;
-                    cursor: pointer;
-                    transition: fill 0.2s ease;
-                }`;
-        }
-
         function describeDefault() {
             const best = Object.entries(shares).sort((a, b) => b[1] - a[1])[0];
             readout.textContent = best
-                ? `Найбільша частка: ${REGION_NAMES[best[0]] || best[0]} — ${formatPercent(best[1])}%`
+                ? `Найбільша частка: ${regionNames[best[0]] || best[0]} — ${formatPercent(best[1])}%`
                 : "Наведіть курсор на область";
         }
 
@@ -489,9 +449,7 @@
 
             regions.forEach((path) => {
                 const value = shares[path.id] || 0;
-                const t = max > min ? (value - min) / (max - min) : 0;
-                path.dataset.fill = ramp(t);
-                path.style.fill = path.dataset.fill;
+                path.style.fill = ramp(max > min ? (value - min) / (max - min) : 0);
             });
 
             const { from, to } = rampColors();
@@ -505,35 +463,9 @@
 
         function bindRegion(path) {
             path.addEventListener("mouseenter", () => {
-                path.style.fill = darken(path.dataset.fill || path.style.fill, 0.18);
-                const value = shares[path.id] || 0;
-                readout.textContent = `${REGION_NAMES[path.id] || path.id}: ${formatPercent(value)}% носіїв топ-100 мають прізвища на ${group.label}`;
+                readout.textContent = `${regionNames[path.id] || path.id}: ${formatPercent(shares[path.id] || 0)}% носіїв топ-100 мають прізвища на ${group.label}`;
             });
-            path.addEventListener("mouseleave", () => {
-                path.style.fill = path.dataset.fill || "";
-                describeDefault();
-            });
-        }
-
-        function initialize() {
-            if (regions.length > 0) {
-                return;
-            }
-            const doc = mapObject.contentDocument;
-            if (!doc) {
-                readout.textContent = "Не вдалося завантажити карту.";
-                return;
-            }
-            const svg = doc.querySelector("svg");
-            regions = Array.from(doc.querySelectorAll("path[id^='UA-']"));
-            if (svg) {
-                const style = doc.createElementNS("http://www.w3.org/2000/svg", "style");
-                style.id = "history-map-style";
-                svg.prepend(style);
-            }
-            applyMapStyle();
-            regions.forEach(bindRegion);
-            paint();
+            path.addEventListener("mouseleave", describeDefault);
         }
 
         chipsHost.addEventListener("click", (event) => {
@@ -544,19 +476,16 @@
             }
         });
 
-        document.addEventListener("themechange", () => {
-            applyMapStyle();
+        // Кольори карти залежать від теми, тому при її зміні розфарбовуємо наново.
+        document.addEventListener("themechange", paint);
+
+        loadMap(mapObject, (mapRegions) => {
+            regions = mapRegions;
+            regions.forEach(bindRegion);
             paint();
         });
-
-        mapObject.addEventListener("load", initialize);
-        if (mapObject.contentDocument && mapObject.contentDocument.querySelector("svg")) {
-            initialize();
-        }
-
-        $$(".chip", chipsHost).forEach((chip) => chip.classList.toggle("active", chip.dataset.id === group.id));
+        paint();
     }
-
     /* ---------- 5. Епохи ---------- */
 
     const EPOCHS = {
@@ -688,12 +617,11 @@
         { word: "Пісня", cat: "folk" }
     ];
 
+    const rankIndex = buildRankIndex(surnames);
+
+    /** Місце й кількість носіїв прізвища в топ-100 або null, якщо його там немає. */
     function rankInTop(word) {
-        const sorted = surnames
-            .map((item) => ({ name: item.surname, count: toNumber(item.count) }))
-            .sort((a, b) => b.count - a.count);
-        const index = sorted.findIndex((item) => item.name.toLowerCase() === word.toLowerCase());
-        return index === -1 ? null : { rank: index + 1, count: sorted[index].count };
+        return rankIndex.get(word.toLowerCase()) || null;
     }
 
     function initTiles() {

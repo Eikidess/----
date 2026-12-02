@@ -4,44 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Історія — Походження українських прізвищ</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="story.css">
-    <script>
-        (function () {
-            var stored = localStorage.getItem("site-theme");
-            var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-            document.documentElement.setAttribute("data-theme", theme);
-        })();
-    </script>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/story.css">
+    <script src="js/theme-init.js"></script>
 </head>
 <body>
-    <header>
-        <div class="header-bar">
-            <h1>Походження українських прізвищ</h1>
-            <button id="themeToggle" class="theme-toggle" type="button" aria-label="Перемкнути тему оформлення">
-                <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
-        </div>
-        <nav>
-            <a href="search.html">Пошук</a>
-            <a href="index.html#map">Карта</a>
-            <a href="history.html" class="active">Історія</a>
-            <a href="compare.html">Порівняння</a>
-        </nav>
-    </header>
+    <header id="siteHeader"></header>
+    <script src="js/layout.js"></script>
 
     <main class="story-wrap">
         <section class="story-hero">
@@ -157,7 +126,8 @@
 
     <script src="data/surnames-data.js"></script>
     <script src="data/region-names.js"></script>
-    <script src="theme.js"></script>
-    <script src="history.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/history.js"></script>
 </body>
 </html>
