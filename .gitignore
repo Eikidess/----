@@ -1,4 +1,3 @@
-# Тимчасові файли системи та особисті налаштування редактора
 .vscode/*
 !.vscode/extensions.json
 Thumbs.db

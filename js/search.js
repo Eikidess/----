@@ -1,7 +1,3 @@
-/**
- * Стартова сторінка «Пошук»: підказки прізвищ за початком слова
- * і перехід на сторінку карти з обраним прізвищем (map.html?q=...).
- */
 (function () {
     "use strict";
 
@@ -14,7 +10,6 @@
 
     const MAX_SUGGESTIONS = 8;
 
-    // Індекс підсвіченої підказки (для навігації стрілками); -1 — жодної.
     let activeIndex = -1;
 
     function openMap(surname) {
@@ -49,7 +44,6 @@
             const li = document.createElement("li");
             li.textContent = item.surname;
             li.setAttribute("role", "option");
-            // mousedown (а не click) спрацьовує раніше за blur поля введення
             li.addEventListener("mousedown", (event) => {
                 event.preventDefault();
                 openMap(item.surname);

@@ -1,4 +1,3 @@
-// Назви регіонів за кодами, що використовуються в images/ukraine.svg та в data/surnames-data.js.
 window.REGION_NAMES = {
     "UA-05": "Вінницька область",
     "UA-07": "Волинська область",

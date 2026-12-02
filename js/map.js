@@ -1,7 +1,3 @@
-/**
- * Сторінка «Карта»: пошук прізвища, розфарбування областей за поширеністю,
- * інформація про прізвище або (по кліку на область) про популярні прізвища регіону.
- */
 (function () {
     "use strict";
 
@@ -29,7 +25,6 @@
         "Дослідження прізвищ поєднує кілька наук. Для вивчення їхнього походження використовують знання з мовознавства, історії, географії, генеалогії та антропоніміки."
     ];
 
-    /** Палітри розфарбування: світлий -> середній -> темний колір. При кожному пошуку обирається нова. */
     const HEAT_PALETTES = {
         orange: [
             { stop: 0, color: [255, 248, 235] },
@@ -64,13 +59,10 @@
     let currentRegionView = null;
     let currentPaletteName = null;
 
-    /* ---------- допоміжне ---------- */
-
     function regionLabel(region) {
         return regionNames[region.id] || region.id;
     }
 
-    /** Текст заголовка над картою, коли курсор не наведено на область. */
     function idleHeading() {
         if (currentResult) {
             return `Поширення прізвища «${currentResult.surname}»`;
@@ -93,15 +85,12 @@
         infoPanel.innerHTML = `<p class="info-placeholder info-fact">${fact}</p>`;
     }
 
-    /* ---------- розфарбування карти ---------- */
-
     function pickNextPalette() {
         const choices = PALETTE_NAMES.filter((name) => name !== currentPaletteName);
         currentPaletteName = choices[Math.floor(Math.random() * choices.length)];
         return HEAT_PALETTES[currentPaletteName];
     }
 
-    /** Колір за часткою ratio (0..1) на палітрі stops. */
     function heatColor(ratio, stops) {
         const clamped = Math.max(0, Math.min(1, ratio));
         let lower = stops[0];
@@ -137,8 +126,6 @@
         });
     }
 
-    /* ---------- права панель ---------- */
-
     function renderInfo(result) {
         if (!result) {
             infoPanel.innerHTML = `
@@ -158,7 +145,6 @@
             <p id="regionInsight" class="region-insight"></p>`;
     }
 
-    /** Прізвища, відсортовані за кількістю носіїв у даній області. */
     function regionRanking(regionId) {
         return surnames
             .map((item) => ({ surname: item.surname, count: item.regions[regionId] || 0 }))
@@ -190,8 +176,6 @@
             <ul class="region-surname-list">${othersHtml}</ul>
             <p id="regionInsight" class="region-insight"></p>`;
     }
-
-    /* ---------- пошук і підказки ---------- */
 
     function hideSuggestions() {
         suggestionsEl.hidden = true;
@@ -226,7 +210,6 @@
             const li = document.createElement("li");
             li.textContent = item.surname;
             li.setAttribute("role", "option");
-            // mousedown (а не click) спрацьовує раніше за blur поля введення
             li.addEventListener("mousedown", (event) => {
                 event.preventDefault();
                 inputEl.value = item.surname;
@@ -236,8 +219,6 @@
         });
         suggestionsEl.hidden = false;
     }
-
-    /* ---------- події карти ---------- */
 
     function resetHover() {
         regionNameEl.textContent = idleHeading();
@@ -265,15 +246,12 @@
         regions = mapRegions;
         regions.forEach(bindRegionEvents);
 
-        // Прізвище, передане зі сторінки пошуку: map.html?q=Шевченко
         const query = new URLSearchParams(window.location.search).get("q");
         if (query) {
             inputEl.value = query;
             searchSurname();
         }
     }
-
-    /* ---------- запуск ---------- */
 
     if (surnames.length === 0) {
         infoPanel.innerHTML = `
@@ -294,7 +272,6 @@
     inputEl.addEventListener("focus", updateSuggestions);
     inputEl.addEventListener("blur", hideSuggestions);
 
-    // Якщо вікно втратило фокус, коли курсор був над областю, події mouseleave може не бути.
     window.addEventListener("blur", resetHover);
 
     loadMap(mapObject, onMapReady);

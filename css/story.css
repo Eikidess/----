@@ -1,5 +1,3 @@
-/* Спільні стилі сторінок «Історія» та «Порівняння». Підключається після base.css. */
-
 :root {
     --accent: #2563eb;
     --accent-soft: rgba(37, 99, 235, 0.1);
@@ -47,8 +45,6 @@ html {
     gap: 22px;
 }
 
-/* ---------- hero ---------- */
-
 .story-hero {
     border-radius: 22px;
     padding: 34px 32px;
@@ -68,8 +64,6 @@ html {
     line-height: 1.65;
     opacity: 0.95;
 }
-
-/* ---------- sticky step navigation ---------- */
 
 .step-nav {
     position: sticky;
@@ -124,8 +118,6 @@ html {
     background: rgba(255, 255, 255, 0.25);
     color: #fff;
 }
-
-/* ---------- blocks ---------- */
 
 .story-block {
     background: var(--card-bg);
@@ -198,8 +190,6 @@ html {
     line-height: 1.5;
 }
 
-/* scroll reveal */
-
 .reveal {
     opacity: 0;
     transform: translateY(22px);
@@ -210,8 +200,6 @@ html {
     opacity: 1;
     transform: none;
 }
-
-/* ---------- chips and tabs ---------- */
 
 .chips {
     display: flex;
@@ -306,8 +294,6 @@ html {
     color: var(--text-secondary);
 }
 
-/* ---------- block 1: flip cards ---------- */
-
 .flip-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -400,8 +386,6 @@ html {
 .flip-list li {
     margin-bottom: 5px;
 }
-
-/* ---------- block 2: timeline ---------- */
 
 .timeline {
     padding: 20px 40px;
@@ -499,8 +483,6 @@ html {
     }
 }
 
-/* ---------- block 3: builder ---------- */
-
 .builder {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -564,8 +546,6 @@ html {
     font-size: 0.95rem;
 }
 
-/* ---------- block 4: map ---------- */
-
 .map-layout {
     display: grid;
     grid-template-columns: 220px 1fr;
@@ -628,8 +608,6 @@ html {
     border: 1px solid var(--line);
 }
 
-/* ---------- block 5: epochs ---------- */
-
 .change-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -669,8 +647,6 @@ html {
     font-size: 0.82rem;
     color: var(--text-secondary);
 }
-
-/* ---------- block 6: tiles ---------- */
 
 .tile-grid {
     display: flex;
@@ -738,8 +714,6 @@ html {
     font-size: 0.92rem;
 }
 
-/* ---------- block 7: modern ---------- */
-
 .modern-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -777,8 +751,6 @@ html {
     margin: 0;
     font-size: 0.93rem;
 }
-
-/* ---------- compare page ---------- */
 
 .kpi-grid {
     display: grid;
@@ -927,7 +899,6 @@ button.legend-item {
     filter: brightness(1.12);
 }
 
-/* Класи dim-* додає compare.js, коли в легенді обрано одну групу. */
 .stack-bar.dim-names .seg:not([data-cat="names"]),
 .stack-bar.dim-professions .seg:not([data-cat="professions"]),
 .stack-bar.dim-nicknames .seg:not([data-cat="nicknames"]),
@@ -1019,8 +990,6 @@ button.legend-item {
 .match small {
     color: var(--text-secondary);
 }
-
-/* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
     .story-wrap {
