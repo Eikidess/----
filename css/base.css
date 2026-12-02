@@ -1,3 +1,5 @@
+/* Спільна основа всіх сторінок: змінні світлої/темної теми, шапка, меню, поле пошуку з підказками. */
+
 :root {
     --bg-grad-start: #f7fbff;
     --bg-grad-end: #eef6ff;
@@ -82,6 +84,8 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
+/* ---------- шапка та меню ---------- */
+
 header {
     background: linear-gradient(90deg, var(--header-grad-start) 0%, var(--header-grad-end) 100%);
     color: var(--header-text);
@@ -101,6 +105,29 @@ h1 {
     margin: 0;
     font-size: 2rem;
 }
+
+nav {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--nav-link-color);
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    transition: background 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+    background: var(--nav-link-hover-bg);
+}
+
+/* ---------- перемикач теми (сонце/місяць) ---------- */
 
 .theme-toggle {
     flex-shrink: 0;
@@ -138,85 +165,12 @@ h1 {
     display: block;
 }
 
-nav {
-    margin-top: 16px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-nav a {
-    text-decoration: none;
-    color: var(--nav-link-color);
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 999px;
-    transition: background 0.2s ease;
-}
-
-nav a:hover {
-    background: var(--nav-link-hover-bg);
-}
-
-nav a.active {
-    background: var(--nav-link-hover-bg);
-}
-
-.search-section {
-    padding: 24px 32px 8px;
-}
-
-.history-section {
-    padding: 24px 32px 32px;
-}
-
-.history-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 10px 30px var(--search-card-shadow);
-    min-height: 300px;
-    transition: background 0.3s ease;
-}
-
-.search-card {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow: 0 10px 30px var(--search-card-shadow);
-    transition: background 0.3s ease;
-}
-
-.search-label {
-    display: block;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--heading-soft);
-}
-
-.search-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
+/* ---------- поле пошуку з підказками (сторінки «Пошук» і «Карта») ---------- */
 
 .search-input-wrap {
     position: relative;
     flex: 1;
     min-width: 260px;
-}
-
-.search-section input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 14px;
-    border: 1px solid var(--input-border);
-    border-radius: 999px;
-    font-size: 1rem;
-    outline: none;
-    background: var(--input-bg);
-    color: var(--text-primary);
-    transition: background 0.3s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .suggestions-list {
@@ -248,158 +202,20 @@ nav a.active {
     transition: background 0.15s ease;
 }
 
-.suggestions-list li:hover {
+.suggestions-list li:hover,
+.suggestions-list li.active {
     background: var(--insight-bg);
-}
-
-.search-section input::placeholder {
-    color: var(--input-placeholder);
-}
-
-.search-section input:focus {
-    border-color: var(--input-focus-border);
-    box-shadow: 0 0 0 3px var(--input-focus-shadow);
-}
-
-.search-section button#searchBtn {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    border-radius: 50%;
-    background: linear-gradient(90deg, var(--button-grad-start) 0%, var(--button-grad-end) 100%);
-    color: var(--button-text);
-    cursor: pointer;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.search-section button#searchBtn svg {
-    display: block;
-}
-
-.search-section button#searchBtn:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 8px 20px var(--button-shadow-hover);
-}
-
-.content {
-    display: flex;
-    gap: 20px;
-    padding: 20px 32px 32px;
-    flex-wrap: wrap;
-}
-
-.map-block {
-    flex: 2;
-    min-width: 340px;
-    height: calc(100vh - 60px);
-    min-height: 520px;
-    background: var(--card-bg);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 12px 35px var(--card-shadow);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    transition: background 0.3s ease;
-}
-
-.info-block {
-    flex: 1;
-    min-width: 280px;
-    background: var(--card-bg);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 12px 35px var(--card-shadow);
-    transition: background 0.3s ease;
-}
-
-.map-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 0;
-}
-
-#ukraineMap {
-    width: 100%;
-    height: 100%;
-    display: block;
-    border: 0;
-}
-
-#region-name {
-    margin: 0 0 12px;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--heading-soft);
-}
-
-#info h2 {
-    margin-top: 0;
-    color: var(--heading-strong);
-}
-
-.info-placeholder {
-    color: var(--text-secondary);
-    line-height: 1.6;
-}
-
-.info-fact {
-    font-weight: 700;
-    text-align: center;
-}
-
-.region-surname-list {
-    margin: 8px 0 0;
-    padding-left: 20px;
-    color: var(--text-primary);
-}
-
-.region-surname-list li {
-    margin-bottom: 4px;
-}
-
-.region-insight {
-    margin-top: 12px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--insight-bg);
-    color: var(--insight-text);
 }
 
 @media (max-width: 900px) {
-    header,
-    .search-section,
-    .content {
+    header {
         padding-left: 18px;
         padding-right: 18px;
-    }
-
-    .content {
-        flex-direction: column;
-    }
-
-    .map-block {
-        height: 70vh;
-        min-width: unset;
-    }
-
-    .info-block {
-        min-width: unset;
     }
 }
 
 @media (max-width: 520px) {
     h1 {
         font-size: 1.55rem;
-    }
-
-    .search-section input {
-        width: 100%;
-        min-width: 0;
     }
 }

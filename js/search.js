@@ -1,16 +1,24 @@
+/**
+ * Стартова сторінка «Пошук»: підказки прізвищ за початком слова
+ * і перехід на сторінку карти з обраним прізвищем (map.html?q=...).
+ */
 (function () {
     "use strict";
 
-    const surnames = Array.isArray(window.surnamesData) ? window.surnamesData : [];
+    const { $, surnames } = window.Site;
 
-    const form = document.getElementById("finderForm");
-    const input = document.getElementById("finderInput");
-    const list = document.getElementById("suggestions");
-    const message = document.getElementById("finderMsg");
+    const form = $("#finderForm");
+    const input = $("#finderInput");
+    const list = $("#suggestions");
+    const message = $("#finderMsg");
+
+    const MAX_SUGGESTIONS = 8;
+
+    // Індекс підсвіченої підказки (для навігації стрілками); -1 — жодної.
     let activeIndex = -1;
 
     function openMap(surname) {
-        window.location.href = "index.html?q=" + encodeURIComponent(surname) + "#map";
+        window.location.href = "map.html?q=" + encodeURIComponent(surname);
     }
 
     function hideSuggestions() {
@@ -19,21 +27,17 @@
         activeIndex = -1;
     }
 
-    function highlight() {
+    function highlightActive() {
         Array.from(list.children).forEach((item, i) => item.classList.toggle("active", i === activeIndex));
     }
 
     function updateSuggestions() {
         message.textContent = "";
-        const query = input.value.trim().toLowerCase();
-        if (!query) {
-            hideSuggestions();
-            return;
-        }
 
-        const matches = surnames
-            .filter((item) => item.surname.toLowerCase().startsWith(query))
-            .slice(0, 8);
+        const query = input.value.trim().toLowerCase();
+        const matches = query
+            ? surnames.filter((item) => item.surname.toLowerCase().startsWith(query)).slice(0, MAX_SUGGESTIONS)
+            : [];
 
         if (matches.length === 0) {
             hideSuggestions();
@@ -45,6 +49,7 @@
             const li = document.createElement("li");
             li.textContent = item.surname;
             li.setAttribute("role", "option");
+            // mousedown (а не click) спрацьовує раніше за blur поля введення
             li.addEventListener("mousedown", (event) => {
                 event.preventDefault();
                 openMap(item.surname);
@@ -61,23 +66,21 @@
 
     input.addEventListener("keydown", (event) => {
         const count = list.children.length;
-        if (event.key === "ArrowDown" && count) {
-            event.preventDefault();
-            activeIndex = (activeIndex + 1) % count;
-            highlight();
-        } else if (event.key === "ArrowUp" && count) {
-            event.preventDefault();
-            activeIndex = (activeIndex - 1 + count) % count;
-            highlight();
-        } else if (event.key === "Escape") {
+
+        if (event.key === "Escape") {
             hideSuggestions();
+        } else if (count && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+            event.preventDefault();
+            const step = event.key === "ArrowDown" ? 1 : -1;
+            activeIndex = (activeIndex + step + count) % count;
+            highlightActive();
         }
     });
 
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
-        if (activeIndex >= 0 && list.children[activeIndex]) {
+        if (activeIndex >= 0) {
             openMap(list.children[activeIndex].textContent);
             return;
         }
@@ -93,7 +96,7 @@
             openMap(exact.surname);
         } else {
             hideSuggestions();
-            message.textContent = "Прізвища «" + typed + "» поки немає в базі. Спробуйте інше.";
+            message.textContent = `Прізвища «${typed}» поки немає в базі. Спробуйте інше.`;
         }
     });
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта — Походження українських прізвищ</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/map.css">
+    <script src="js/theme-init.js"></script>
+</head>
+<body>
+    <header id="siteHeader"></header>
+    <script src="js/layout.js"></script>
+
+    <section class="search-section">
+        <div class="search-card">
+            <label class="search-label" for="surnameInput">Введіть українське прізвище</label>
+            <div class="search-controls">
+                <div class="search-input-wrap">
+                    <input id="surnameInput" type="text" placeholder="Введіть прізвище" autocomplete="off">
+                    <ul id="suggestions" class="suggestions-list" role="listbox" hidden></ul>
+                </div>
+                <button id="searchBtn" type="button" aria-label="Пошук">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="map-block">
+            <h2 id="region-name">Наведіть курсор на область або введіть прізвище</h2>
+            <div class="map-wrap">
+                <object id="ukraineMap" type="image/svg+xml" data="images/ukraine.svg" aria-label="Карта України"></object>
+            </div>
+        </div>
+
+        <aside class="info-block" id="info">
+            <div id="infoContent"></div>
+        </aside>
+    </section>
+
+    <script src="data/surnames-data.js"></script>
+    <script src="data/region-names.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>

@@ -1,11 +1,14 @@
+/**
+ * Сторінка «Порівняння»: прізвища з курсової роботи (data/lyceum-data.js)
+ * проти 100 найпоширеніших прізвищ України (data/surnames-data.js).
+ * Усі числа та діаграми обчислюються з цих двох файлів даних.
+ */
 (function () {
     "use strict";
 
-    const $ = (selector, root = document) => root.querySelector(selector);
-    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+    const { $, $$, surnames: ukraine, toNumber, formatNumber, formatPercent, buildRankIndex } = window.Site;
 
     const lyceum = window.lyceumData;
-    const ukraine = Array.isArray(window.surnamesData) ? window.surnamesData : [];
 
     if (!lyceum || ukraine.length === 0) {
         $("#compareRoot").innerHTML = '<section class="story-block"><p>Не вдалося завантажити дані для порівняння.</p></section>';
@@ -41,18 +44,6 @@
     const LABEL_UA_COUNT = "Україна, за прізвищами";
     const LABEL_UA_WEIGHT = "Україна, за носіями";
 
-    function toNumber(countText) {
-        return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
-    }
-
-    function formatPercent(fraction) {
-        return (fraction * 100).toFixed(1).replace(".", ",");
-    }
-
-    function formatNumber(value) {
-        return value.toLocaleString("uk-UA");
-    }
-
     /* ---------- обчислення ---------- */
 
     const classes = lyceum.classes;
@@ -82,11 +73,7 @@
         ukraineCarriers += carriers;
     });
 
-    const ukraineIndex = new Map();
-    ukraine
-        .map((item) => ({ name: item.surname, count: toNumber(item.count) }))
-        .sort((a, b) => b.count - a.count)
-        .forEach((item, i) => ukraineIndex.set(item.name.toLowerCase(), { rank: i + 1, count: item.count }));
+    const ukraineIndex = buildRankIndex(ukraine);
 
     const matches = [];
     classes.forEach((classItem) => {
