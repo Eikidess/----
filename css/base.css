@@ -1,5 +1,3 @@
-/* Спільна основа всіх сторінок: змінні світлої/темної теми, шапка, меню, поле пошуку з підказками. */
-
 :root {
     --bg-grad-start: #f7fbff;
     --bg-grad-end: #eef6ff;
@@ -84,8 +82,6 @@ body {
     transition: background 0.3s ease, color 0.3s ease;
 }
 
-/* ---------- шапка та меню ---------- */
-
 header {
     background: linear-gradient(90deg, var(--header-grad-start) 0%, var(--header-grad-end) 100%);
     color: var(--header-text);
@@ -127,8 +123,6 @@ nav a.active {
     background: var(--nav-link-hover-bg);
 }
 
-/* ---------- перемикач теми (сонце/місяць) ---------- */
-
 .theme-toggle {
     flex-shrink: 0;
     display: inline-flex;
@@ -164,8 +158,6 @@ nav a.active {
 :root[data-theme="dark"] .theme-toggle .icon-moon {
     display: block;
 }
-
-/* ---------- поле пошуку з підказками (сторінки «Пошук» і «Карта») ---------- */
 
 .search-input-wrap {
     position: relative;

@@ -1,8 +1,3 @@
-/**
- * Перемикач світлої/темної теми.
- * Зберігає вибір у localStorage і повідомляє решту скриптів подією "themechange".
- * Слухає кліки на документі, тому працює й для кнопки, яку додає layout.js.
- */
 (function () {
     "use strict";
 
@@ -20,7 +15,6 @@
         try {
             localStorage.setItem(STORAGE_KEY, next);
         } catch (error) {
-            // сховище недоступне — тема діє лише до перезавантаження
         }
 
         document.dispatchEvent(new CustomEvent("themechange", { detail: next }));

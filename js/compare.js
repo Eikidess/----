@@ -1,8 +1,3 @@
-/**
- * Сторінка «Порівняння»: прізвища з курсової роботи (data/lyceum-data.js)
- * проти 100 найпоширеніших прізвищ України (data/surnames-data.js).
- * Усі числа та діаграми обчислюються з цих двох файлів даних.
- */
 (function () {
     "use strict";
 
@@ -43,8 +38,6 @@
     const LABEL_LYCEUM = "Ліцей";
     const LABEL_UA_COUNT = "Україна, за прізвищами";
     const LABEL_UA_WEIGHT = "Україна, за носіями";
-
-    /* ---------- обчислення ---------- */
 
     const classes = lyceum.classes;
     const lyceumByCategory = {};
@@ -131,8 +124,6 @@
         ukraineSuffixWeighted[id] += toNumber(item.count);
     });
 
-    /* ---------- спільні елементи ---------- */
-
     function renderBarRows(rows) {
         return rows.map((row) => `
             <div class="bar-row">
@@ -151,8 +142,6 @@
             .map((item) => `<span class="legend-item" style="--swatch:${item.color}"><i></i>${item.label}</span>`)
             .join("");
     }
-
-    /* ---------- KPI ---------- */
 
     function initKpis() {
         const items = [
@@ -190,8 +179,6 @@
         });
     }
 
-    /* ---------- діаграма 1: за походженням ---------- */
-
     function initCategoryChart() {
         renderStaticLegend($("#catLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -224,8 +211,6 @@
         }));
         $("#catChart").innerHTML = renderBarRows(rows);
     }
-
-    /* ---------- діаграма 2: склад вибірки ---------- */
 
     function initStackChart() {
         const legendHost = $("#stackLegend");
@@ -301,8 +286,6 @@
         });
     }
 
-    /* ---------- діаграма 3: українське чи іншомовне ---------- */
-
     function initDonut() {
         const share = lyceumUkrainian / lyceumRows;
         const ukrainianPercent = share * 100;
@@ -338,8 +321,6 @@
         foreign.style.strokeDashoffset = `-${ukrainianPercent}`;
     }
 
-    /* ---------- діаграма 4: суфікси ---------- */
-
     function initSuffixChart() {
         renderStaticLegend($("#sufLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -362,8 +343,6 @@
         $("#sufChart").innerHTML = renderBarRows(rows);
     }
 
-    /* ---------- збіги ---------- */
-
     function initMatches() {
         const share = matches.length / lyceumUkrainian;
         $("#matchLead").textContent =
@@ -375,8 +354,6 @@
                 <small>№${match.rank} · ${formatNumber(match.count)}</small>
             </div>`).join("");
     }
-
-    /* ---------- поява та анімації ---------- */
 
     function initScrollEffects() {
         const reveals = $$(".reveal");

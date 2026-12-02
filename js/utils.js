@@ -1,7 +1,3 @@
-/**
- * Спільні утиліти сайту. Підключається перед скриптом сторінки
- * (після data/surnames-data.js і data/region-names.js) і створює глобальний об'єкт Site.
- */
 (function () {
     "use strict";
 
@@ -10,17 +6,14 @@
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-    /** "107 878" -> 107878 */
     function toNumber(countText) {
         return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
     }
 
-    /** 107878 -> "107 878" */
     function formatNumber(value) {
         return value.toLocaleString("uk-UA");
     }
 
-    /** 0.383 -> "38,3" */
     function formatPercent(fraction) {
         return (fraction * 100).toFixed(1).replace(".", ",");
     }
@@ -29,7 +22,6 @@
         return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }
 
-    /** Місце та кількість носіїв кожного прізвища: Map<прізвище в нижньому регістрі, { rank, count }>. */
     function buildRankIndex(surnames) {
         const index = new Map();
         surnames
@@ -39,12 +31,6 @@
         return index;
     }
 
-    /**
-     * Стилі, які вставляються всередину SVG-карти (вона завантажена через <object>,
-     * тому стилі сторінки на неї не діють). Підсвічування при наведенні зроблено
-     * через CSS-фільтр, а не через JavaScript: так колір ніколи не «застрягає»
-     * після перемикання вкладки чи теми.
-     */
     function mapCss(theme) {
         const dark = theme === "dark";
         return `
@@ -60,10 +46,6 @@
             }`;
     }
 
-    /**
-     * Чекає, поки SVG-карта завантажиться, додає до неї стилі теми
-     * (і оновлює їх при зміні теми) та викликає onReady(regions) з масивом областей.
-     */
     function loadMap(mapObject, onReady) {
         let initialized = false;
 
@@ -71,7 +53,6 @@
             const doc = mapObject.contentDocument;
             const svg = doc && doc.querySelector("svg");
 
-            // Поки <object> показує порожній початковий документ, SVG ще немає.
             if (initialized || !svg) {
                 return;
             }
