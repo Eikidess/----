@@ -187,6 +187,7 @@
         const body = $("#stageBody");
 
         ticks.innerHTML = STAGES
+            // АЛГОРИТМ А12 — позиція мітки на повзунку: index / (кількість етапів − 1) × 100 %.
             .map((stage, index) => `<button type="button" class="tick" data-i="${index}" style="--pos:${(index / (STAGES.length - 1)) * 100}%">${stage.tick}</button>`)
             .join("");
 
@@ -328,6 +329,7 @@
         function render() {
             const root = ROOTS.find((item) => item.id === state.root);
             const suffix = SUFFIX_DEFS.find((item) => item.id === state.suffix);
+            // АЛГОРИТМ А13 — конструктор: готова таблиця поєднань «корінь × суфікс»; якщо поєднання немає — показуємо «?».
             const combo = root.combos[suffix.id];
 
             $$(".chip", rootChips).forEach((chip) => chip.classList.toggle("active", chip.dataset.id === root.id));
@@ -385,6 +387,8 @@
         const totals = {};
         const part = {};
         surnames.forEach((item) => {
+            // АЛГОРИТМ А14 — частка суфікса в області. ФОРМУЛА (2.4): p(r) = Nгр(r) / N(r).
+            // У циклі додаємо носіїв до загальної суми області (totals), а якщо суфікс із вибраної групи — ще й до частини (part).
             const inGroup = group.suffixes.includes(item.suffix);
             Object.entries(item.regions).forEach(([regionId, value]) => {
                 totals[regionId] = (totals[regionId] || 0) + value;
@@ -410,6 +414,7 @@
 
     function ramp(t) {
         const { from, to } = rampColors();
+        // ФОРМУЛА: C = round(C₁ + (C₂ − C₁) · t) — той самий лінійний перехід від світлого кольору до темного.
         const rgb = from.map((channel, i) => Math.round(channel + (to[i] - channel) * t));
         return `rgb(${rgb.join(", ")})`;
     }
@@ -435,6 +440,7 @@
             .join("");
 
         function describeDefault() {
+            // АЛГОРИТМ А16 — область із найбільшою часткою: сортуємо за спаданням і беремо першу.
             const best = Object.entries(shares).sort((a, b) => b[1] - a[1])[0];
             readout.textContent = best
                 ? `Найбільша частка: ${regionNames[best[0]] || best[0]} — ${formatPercent(best[1])}%`
@@ -449,6 +455,8 @@
 
             regions.forEach((path) => {
                 const value = shares[path.id] || 0;
+                // АЛГОРИТМ А15 — нормування мін–макс: t = (p − min) / (max − min);
+                // найменша частка — найсвітліший колір, найбільша — найтемніший.
                 path.style.fill = ramp(max > min ? (value - min) / (max - min) : 0);
             });
 
@@ -709,6 +717,7 @@
             return;
         }
 
+        // АЛГОРИТМ А26 — поява блоків при прокручуванні: IntersectionObserver спрацьовує, коли видно 6 % блока.
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -718,6 +727,8 @@
         }, { threshold: 0.06 });
         reveals.forEach((element) => revealObserver.observe(element));
 
+        // АЛГОРИТМ А17 — який крок підсвітити: стежимо за вузькою смугою екрана (від 35 % до 40 % висоти);
+        // блок, що потрапив у смугу, стає активним кроком меню.
         const stepObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {

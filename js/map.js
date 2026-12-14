@@ -88,12 +88,15 @@
 
     // Цікавий факт на початку
     function showPlaceholder() {
+        // АЛГОРИТМ А4 — випадковий вибір: Math.random() дає число від 0 до 1,
+        // множимо на кількість фактів і відкидаємо дріб (Math.floor) — виходить номер факту.
         const fact = FUN_FACTS[Math.floor(Math.random() * FUN_FACTS.length)];
         infoPanel.innerHTML = `<p class="info-placeholder info-fact">${fact}</p>`;
     }
 
     // Вибір палітри (щоразу нова)
     function pickNextPalette() {
+        // АЛГОРИТМ А5 — нова палітра щоразу інша: виключаємо поточну й випадково беремо одну з решти.
         const choices = PALETTE_NAMES.filter((name) => name !== currentPaletteName);
         currentPaletteName = choices[Math.floor(Math.random() * choices.length)];
         return HEAT_PALETTES[currentPaletteName];
@@ -101,6 +104,7 @@
 
     // Колір області залежно від частки носіїв
     function heatColor(ratio, stops) {
+        // АЛГОРИТМ А7 — колір за часткою: обмежуємо частку межами від 0 до 1 і шукаємо відрізок палітри, до якого вона належить.
         const clamped = Math.max(0, Math.min(1, ratio));
         let lower = stops[0];
         let upper = stops[stops.length - 1];
@@ -113,6 +117,7 @@
             }
         }
 
+        // ФОРМУЛА (2.3): u = (t − t₁) / (t₂ − t₁);  C = round(C₁ + (C₂ − C₁) · u) — окремо для R, G і B.
         const local = (clamped - lower.stop) / (upper.stop - lower.stop);
         const rgb = lower.color.map((channel, i) => Math.round(channel + (upper.color[i] - channel) * local));
         return `rgb(${rgb.join(", ")})`;
@@ -128,6 +133,8 @@
         }
 
         const stops = pickNextPalette();
+        // АЛГОРИТМ А6 — частка від найбільшого. ФОРМУЛА (2.2): t = n / M, де M — найбільша кількість носіїв серед областей;
+        // одиниця в Math.max захищає від ділення на нуль.
         const maxCount = Math.max(...Object.values(result.regions), 1);
 
         regions.forEach((path) => {
@@ -160,6 +167,7 @@
     function regionRanking(regionId) {
         return surnames
             .map((item) => ({ surname: item.surname, count: item.regions[regionId] || 0 }))
+            // АЛГОРИТМ А8 — рейтинг прізвищ області: сортування за спаданням кількості носіїв (перше — найпоширеніше).
             .sort((a, b) => b.count - a.count);
     }
 
@@ -198,6 +206,7 @@
     function searchSurname() {
         hideSuggestions();
 
+        // АЛГОРИТМ А3 — точний пошук у базі без урахування великих і малих літер.
         const query = inputEl.value.trim().toLowerCase();
         const result = surnames.find((item) => item.surname.toLowerCase() === query) || null;
 
@@ -208,6 +217,7 @@
     }
 
     function updateSuggestions() {
+        // АЛГОРИТМ А1 — підказки: беремо прізвища, що починаються з введених літер (startsWith), не більше 8 (slice).
         const query = inputEl.value.trim().toLowerCase();
         const matches = query
             ? surnames.filter((item) => item.surname.toLowerCase().startsWith(query)).slice(0, 8)

@@ -11,6 +11,7 @@
         }
 
         const root = document.documentElement;
+        // АЛГОРИТМ А28 — перемикання теми: темна стає світлою, світла — темною; вибір зберігаємо в localStorage.
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
 

@@ -10,6 +10,7 @@
 
     // Числа: розбір і форматування
     function toNumber(countText) {
+        // АЛГОРИТМ А10 — число з тексту: у «106 340» прибираємо все, що не цифра, і отримуємо 106340.
         return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
     }
 
@@ -31,6 +32,7 @@
         const index = new Map();
         surnames
             .map((item) => ({ name: item.surname, count: toNumber(item.count) }))
+            // АЛГОРИТМ А9 — рейтинг топ-100: сортуємо за кількістю носіїв; місце прізвища = номер у списку + 1.
             .sort((a, b) => b.count - a.count)
             .forEach((item, i) => index.set(item.name.toLowerCase(), { rank: i + 1, count: item.count }));
         return index;
@@ -54,6 +56,8 @@
 
     // Підключення SVG-карти і пошук її областей
     function loadMap(mapObject, onReady) {
+        // АЛГОРИТМ А11 — чекаємо завантаження карти: initialize() запускається і одразу, і після події load;
+        // прапорець initialized не дозволяє виконати підготовку двічі.
         let initialized = false;
 
         function initialize() {
