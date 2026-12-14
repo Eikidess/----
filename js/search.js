@@ -1,6 +1,7 @@
 (function () {
     "use strict";
 
+    // Елементи сторінки і налаштування
     const { $, surnames } = window.Site;
 
     const form = $("#finderForm");
@@ -12,10 +13,12 @@
 
     let activeIndex = -1;
 
+    // Перехід на карту з вибраним прізвищем
     function openMap(surname) {
         window.location.href = "map.html?q=" + encodeURIComponent(surname);
     }
 
+    // Підказки (випадаючий список)
     function hideSuggestions() {
         list.hidden = true;
         list.innerHTML = "";
@@ -54,10 +57,12 @@
         activeIndex = -1;
     }
 
+    // Події поля введення
     input.addEventListener("input", updateSuggestions);
     input.addEventListener("focus", updateSuggestions);
     input.addEventListener("blur", hideSuggestions);
 
+    // Клавіатура: стрілки ↑ ↓ та Esc
     input.addEventListener("keydown", (event) => {
         const count = list.children.length;
 
@@ -71,6 +76,7 @@
         }
     });
 
+    // Натискання Enter або кнопки пошуку
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -94,5 +100,6 @@
         }
     });
 
+    // Курсор одразу в полі пошуку
     input.focus();
 })();

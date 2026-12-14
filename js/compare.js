@@ -1,6 +1,7 @@
 (function () {
     "use strict";
 
+    // Дані і підготовка
     const { $, $$, surnames: ukraine, toNumber, formatNumber, formatPercent, buildRankIndex } = window.Site;
 
     const lyceum = window.lyceumData;
@@ -10,6 +11,7 @@
         return;
     }
 
+    // Групи за походженням (кольори діаграм)
     const CATEGORIES = [
         { id: "names", label: "Від особових імен", color: "var(--c-names)" },
         { id: "professions", label: "Від занять і професій", color: "var(--c-prof)" },
@@ -28,6 +30,7 @@
         "Етнонімічне прізвище": "place"
     };
 
+    // Групи за закінченням
     const SUFFIX_GROUPS = [
         { id: "enko", label: "-енко", color: "var(--c-names)" },
         { id: "uk", label: "-ук / -чук / -юк", color: "var(--c-prof)" },
@@ -39,6 +42,7 @@
     const LABEL_UA_COUNT = "Україна, за прізвищами";
     const LABEL_UA_WEIGHT = "Україна, за носіями";
 
+    // Підрахунок для ліцею і для України
     const classes = lyceum.classes;
     const lyceumByCategory = {};
     CATEGORIES.forEach((category) => {
@@ -68,6 +72,7 @@
 
     const ukraineIndex = buildRankIndex(ukraine);
 
+    // Спільні прізвища ліцею й топ-100
     const matches = [];
     classes.forEach((classItem) => {
         CATEGORIES.forEach((category) => {
@@ -81,6 +86,7 @@
     });
     matches.sort((a, b) => a.rank - b.rank);
 
+    // Визначення суфікса
     function suffixOfName(name) {
         const lower = name.toLowerCase();
         if (/[еє]нко$/.test(lower)) {
@@ -124,6 +130,7 @@
         ukraineSuffixWeighted[id] += toNumber(item.count);
     });
 
+    // Спільні частини діаграм (рядки, легенда)
     function renderBarRows(rows) {
         return rows.map((row) => `
             <div class="bar-row">
@@ -143,6 +150,7 @@
             .join("");
     }
 
+    // Блок 1: чотири показники
     function initKpis() {
         const items = [
             { value: lyceumRows, decimals: 0, label: "прізвищ розібрано в курсовій роботі" },
@@ -160,6 +168,7 @@
         host.kpiItems = items;
     }
 
+    // Анімація чисел
     function animateKpis() {
         const host = $("#kpis");
         host.kpiItems.forEach((item, i) => {
@@ -179,6 +188,7 @@
         });
     }
 
+    // Блок 2: перша діаграма — походження
     function initCategoryChart() {
         renderStaticLegend($("#catLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -212,6 +222,7 @@
         $("#catChart").innerHTML = renderBarRows(rows);
     }
 
+    // Блок 3: друга діаграма — склад вибірки
     function initStackChart() {
         const legendHost = $("#stackLegend");
         const chart = $("#stackChart");
@@ -286,6 +297,7 @@
         });
     }
 
+    // Блок 4: кругова діаграма
     function initDonut() {
         const share = lyceumUkrainian / lyceumRows;
         const ukrainianPercent = share * 100;
@@ -309,6 +321,7 @@
         host.donut = { ukrainianPercent };
     }
 
+    // Анімація кільця
     function animateDonut() {
         const host = $("#donutWrap");
         const ukrainianPercent = host.donut.ukrainianPercent;
@@ -321,6 +334,7 @@
         foreign.style.strokeDashoffset = `-${ukrainianPercent}`;
     }
 
+    // Блок 5: діаграма закінчень
     function initSuffixChart() {
         renderStaticLegend($("#sufLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -343,6 +357,7 @@
         $("#sufChart").innerHTML = renderBarRows(rows);
     }
 
+    // Блок 6: спільні прізвища
     function initMatches() {
         const share = matches.length / lyceumUkrainian;
         $("#matchLead").textContent =
@@ -355,6 +370,7 @@
             </div>`).join("");
     }
 
+    // Поява блоків і діаграм при прокручуванні
     function initScrollEffects() {
         const reveals = $$(".reveal");
         const charts = $$(".chart");
@@ -395,6 +411,7 @@
         charts.forEach((element) => chartObserver.observe(element));
     }
 
+    // Запуск усіх блоків
     initKpis();
     initCategoryChart();
     initStackChart();

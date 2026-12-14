@@ -1,7 +1,9 @@
 (function () {
     "use strict";
 
+    // Дані і спільні функції
     const { $, $$, surnames, regionNames, formatNumber, formatPercent, buildRankIndex, currentTheme, loadMap } = window.Site;
+    // Вкладки (використовуються в кількох блоках)
     function makeTabs(host, tabs, renderPanel) {
         host.innerHTML = '<div class="chips" role="tablist"></div><div class="tab-panel" aria-live="polite"></div>';
         const bar = host.firstElementChild;
@@ -33,6 +35,7 @@
         select(tabs[0].id);
     }
 
+    // Блок 1: імена слов’ян — дані для карток
     const NAME_GROUPS = [
         {
             title: "Одноосновні",
@@ -71,6 +74,7 @@
         }
     ];
 
+    // Блок 1: картки, що перевертаються
     function initNameCards() {
         const host = $("#nameCards");
         host.innerHTML = NAME_GROUPS.map((group) => `
@@ -112,6 +116,7 @@
         });
     }
 
+    // Блок 1: імена після 988 року (вкладки)
     const CHRISTIAN_NAMES = {
         greek: {
             label: "З грецької",
@@ -135,6 +140,7 @@
             </div>`);
     }
 
+    // Блок 1: від імен до прізвищ
     function initNameToSurname() {
         const pairs = [
             ["Іван", "Іваненко, Іванчук, Іванюк"],
@@ -147,6 +153,7 @@
             .join("");
     }
 
+    // Блок 2: від імені до прізвища (повзунок з етапами)
     const STAGES = [
         {
             tick: "до XV ст.",
@@ -208,6 +215,7 @@
         show(0);
     }
 
+    // Блок 2: вкладки «Навіщо знадобилися прізвища»
     function initReasons() {
         const reasons = {
             handy: ["Зручність", "За прізвищем можна було відрізнити кількох людей з однаковим ім’ям, наприклад двох Іванів в одному селі."],
@@ -222,6 +230,7 @@
         );
     }
 
+    // Блок 2: вкладки «Які були перші прізвища»
     function initFirstSurnames() {
         const groups = {
             patronym: ["Від імені батька", "патроніми", ["Іваненко", "Петренко", "Михайленко", "Іванчук", "Петрук", "Грицюк", "Андрійчук", "Федорук"]],
@@ -239,6 +248,7 @@
         );
     }
 
+    // Блок 3: конструктор — суфікси
     const SUFFIX_DEFS = [
         { id: "enko", label: "-енко", info: "Один із найпоширеніших суфіксів. Спочатку мав зменшувальне, пестливе значення й позначав дітей від імен батьків: Іваненко — «син Івана». Згодом втратив відтінок і став загальним засобом творення прізвищ." },
         { id: "uk", label: "-ук / -юк / -чук", info: "Поширені на західноукраїнських землях. Теж означали «дитина», «нащадок»: Петрук — син Петра, Гаврилюк — син Гаврила." },
@@ -248,6 +258,7 @@
         { id: "iv", label: "-ів / -їв", info: "Вказують на належність до особи чи роду: Тимків — із роду Тимка, Михайлів — син Михайла." }
     ];
 
+    // Блок 3: конструктор — корені
     const ROOTS = [
         { id: "ivan", label: "Іван", kind: "ім’я", note: "Особове ім’я, з єврейського «Бог милостивий».", combos: {
             enko: ["Іван", "енко", "син Івана"],
@@ -299,6 +310,7 @@
         } }
     ];
 
+    // Блок 3: конструктор прізвища
     function initBuilder() {
         const state = { root: ROOTS[0].id, suffix: SUFFIX_DEFS[0].id };
         const rootChips = $("#rootChips");
@@ -359,6 +371,7 @@
         render();
     }
 
+    // Блок 4: карта суфіксів — групи
     const SUFFIX_GROUPS = [
         { id: "enko", label: "-енко", suffixes: ["-енко"], info: "Типові для Лівобережжя та центру України: Тимошенко, Олійченко, Кривенко." },
         { id: "uk", label: "-ук / -чук / -юк", suffixes: ["-ук", "-чук", "-юк"], info: "Західні та правобережні закінчення: Івасюк, Грицюк, Павлючук. На Галичині та Буковині — ще й форми на -як, -юк: Добряк, Рудюк." },
@@ -367,6 +380,7 @@
         { id: "none", label: "Без суфікса", suffixes: ["Без суфікса"], info: "Короткі прізвища лише з основою: Коваль, Бондар, Вовк, Мороз. Вони найближчі до слова, від якого походять." }
     ];
 
+    // Блок 4: частка суфікса в області
     function computeShares(group) {
         const totals = {};
         const part = {};
@@ -387,6 +401,7 @@
         return shares;
     }
 
+    // Блок 4: кольори карти
     function rampColors() {
         return currentTheme() === "dark"
             ? { from: [30, 45, 74], to: [96, 165, 250] }
@@ -399,6 +414,7 @@
         return `rgb(${rgb.join(", ")})`;
     }
 
+    // Блок 4: карта суфіксів
     function initSuffixMap() {
         const mapObject = $("#suffixMap");
         const chipsHost = $("#mapChips");
@@ -470,6 +486,7 @@
         paint();
     }
 
+    // Блок 5: епохи — дані
     const EPOCHS = {
         pl: {
             label: "Польська доба",
@@ -524,6 +541,7 @@
         }
     };
 
+    // Блок 5: вкладки з епохами
     function initEpochs() {
         const enkoCount = surnames.filter((item) => item.suffix === "-енко").length;
 
@@ -553,6 +571,7 @@
         );
     }
 
+    // Блок 6: прізвища-образи (плитки) — дані
     const TILE_CATEGORIES = {
         animals: { label: "Тварини й птахи", fallback: "Прізвисько за назвою тварини чи птаха — порівняння людини з твариною за повадками або рисами." },
         plants: { label: "Рослини й природа", fallback: "Прізвисько за назвою рослини чи природного явища — часто поетичне, пов’язане з місцем проживання або символікою." },
@@ -603,6 +622,7 @@
         return rankIndex.get(word.toLowerCase()) || null;
     }
 
+    // Блок 6: вибір групи і плитки
     function initTiles() {
         const catsHost = $("#tileCats");
         const grid = $("#tileGrid");
@@ -661,6 +681,7 @@
         renderDetail();
     }
 
+    // Блок 7: прізвища сьогодні
     const MODERN_CARDS = [
         { ico: "1991", title: "Повернення автентичності", text: "Після 1991 року люди звертаються до органів реєстрації, щоб повернути історичну форму прізвища, замінюючи -ов, -ев на -енко, -ук, -чук." },
         { ico: "✎", title: "Зміна прізвища", text: "Позбутися радянського чи «іноземного» звучання (Смирнов → Мирний), уникнути комічного (Козел, Гусак, Бабій) або взяти подвійне прізвище: Шевченко-Литвин, Петренко-Савчук." },
@@ -678,6 +699,7 @@
             </div>`).join("");
     }
 
+    // Підсвічування кроку в меню і поява блоків при прокручуванні
     function initScrollEffects() {
         const reveals = $$(".reveal");
         const stepLinks = $$("#stepNav a");
@@ -706,6 +728,7 @@
         $$(".story-block[id]").forEach((block) => stepObserver.observe(block));
     }
 
+    // Запуск усіх блоків
     initNameCards();
     initChristianNames();
     initNameToSurname();

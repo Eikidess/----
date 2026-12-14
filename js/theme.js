@@ -1,8 +1,10 @@
 (function () {
     "use strict";
 
+    // Ключ, під яким у браузері зберігається вибрана тема
     const STORAGE_KEY = "site-theme";
 
+    // Перемикання теми по кліку на кнопку
     document.addEventListener("click", (event) => {
         if (!event.target.closest("#themeToggle")) {
             return;

@@ -9,19 +9,24 @@
     <script src="js/theme-init.js"></script>
 </head>
 <body>
+    <!-- Шапка з меню (її будує js/layout.js) -->
     <header id="siteHeader"></header>
     <script src="js/layout.js"></script>
 
+    <!-- Вміст сторінки -->
     <main class="story-wrap" id="compareRoot">
+        <!-- Заголовок сторінки -->
         <section class="story-hero">
             <h2>Ліцей і Україна: чи схожі наші прізвища?</h2>
             <p>За дослідженнями з курсової роботи порівнюємо прізвища ліцеїстів зі 100 найпоширенішими прізвищами України за даними сайту «Рідні».</p>
         </section>
 
+        <!-- Блок 1: чотири показники -->
         <section class="story-block reveal">
             <div class="kpi-grid chart" id="kpis"></div>
         </section>
 
+        <!-- Блок 2: перша діаграма — походження прізвищ -->
         <section class="story-block reveal">
             <div class="block-head"><h2>Звідки походять прізвища?</h2></div>
             <p class="block-lead">Порівнюємо частки чотирьох груп за походженням: від особових імен, від занять і професій, від прізвиськ і рис, від місцевості та етносу.</p>
@@ -30,6 +35,7 @@
             <p class="small-note">Для України групи «від прізвиськ» об’єднують прізвища-характеристики й апелятиви, а «від місцевості та етносу» — етноніми й мікроетноніми (категорії «Рідні»).</p>
         </section>
 
+        <!-- Блок 3: друга діаграма — склад вибірки -->
         <section class="story-block reveal">
             <div class="block-head"><h2>Склад вибірки</h2></div>
             <p class="block-lead">Кожен кольоровий сегмент — група прізвищ за походженням. Клікніть на сегмент, щоб побачити прізвища, або на пункт легенди, щоб виділити групу.</p>
@@ -38,12 +44,14 @@
             <div class="names-panel" id="namesPanel"><p>Оберіть сегмент діаграми.</p></div>
         </section>
 
+        <!-- Блок 4: кругова діаграма — українські та іншомовні -->
         <section class="story-block reveal">
             <div class="block-head"><h2>Українське чи іншомовне?</h2></div>
             <p class="block-lead">Окрім прізвищ українського походження, в ліцеї є й такі, що утворені за іншими мовними моделями — це відбиток міграцій та міжкультурних контактів.</p>
             <div class="donut-wrap chart" id="donutWrap"></div>
         </section>
 
+        <!-- Блок 5: діаграма — закінчення прізвищ -->
         <section class="story-block reveal">
             <div class="block-head"><h2>Закінчення прізвищ</h2></div>
             <p class="block-lead">Які суфікси переважають? Для ліцею визначаємо закінчення за написанням прізвищ українського походження, для України — за базою топ-100.</p>
@@ -51,6 +59,7 @@
             <div class="chart" id="sufChart"></div>
         </section>
 
+        <!-- Блок 6: спільні прізвища -->
         <section class="story-block reveal">
             <div class="block-head"><h2>Спільні прізвища</h2></div>
             <p class="block-lead" id="matchLead"></p>
@@ -58,6 +67,7 @@
         </section>
     </main>
 
+    <!-- Скрипти: бази даних, спільні функції, тема, порівняння -->
     <script src="data/surnames-data.js"></script>
     <script src="data/lyceum-data.js"></script>
     <script src="js/utils.js"></script>

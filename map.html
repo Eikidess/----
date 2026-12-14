@@ -9,9 +9,11 @@
     <script src="js/theme-init.js"></script>
 </head>
 <body>
+    <!-- Шапка з меню (її будує js/layout.js) -->
     <header id="siteHeader"></header>
     <script src="js/layout.js"></script>
 
+    <!-- Пошук прізвища -->
     <section class="search-section">
         <div class="search-card">
             <label class="search-label" for="surnameInput">Введіть українське прізвище</label>
@@ -30,19 +32,24 @@
         </div>
     </section>
 
+    <!-- Карта і панель відомостей -->
     <section class="content">
+        <!-- Блок із картою -->
         <div class="map-block">
             <h2 id="region-name">Наведіть курсор на область або введіть прізвище</h2>
             <div class="map-wrap">
+                <!-- Карта України (SVG) -->
                 <object id="ukraineMap" type="image/svg+xml" data="images/ukraine.svg" aria-label="Карта України"></object>
             </div>
         </div>
 
+        <!-- Панель відомостей про прізвище або область -->
         <aside class="info-block" id="info">
             <div id="infoContent"></div>
         </aside>
     </section>
 
+    <!-- Скрипти: бази даних, спільні функції, тема, карта -->
     <script src="data/surnames-data.js"></script>
     <script src="data/region-names.js"></script>
     <script src="js/utils.js"></script>

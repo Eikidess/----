@@ -1,6 +1,7 @@
 (function () {
     "use strict";
 
+    // Елементи сторінки
     const { $, surnames, regionNames, formatNumber, loadMap } = window.Site;
 
     const regionNameEl = $("#region-name");
@@ -10,8 +11,10 @@
     const suggestionsEl = $("#suggestions");
     const mapObject = $("#ukraineMap");
 
+    // Заголовок над картою за замовчуванням
     const DEFAULT_HEADING = "Наведіть курсор на область або введіть прізвище";
 
+    // Цікаві факти (показуються до пошуку)
     const FUN_FACTS = [
         "Українські прізвища часто пов'язані з професіями. Наприклад, прізвища Мельник, Коваль, Бондар та Швець походять від назв ремесел і професій.",
         "Суфікс -енко є одним із найхарактерніших для українських прізвищ. Спочатку він часто вказував на походження людини від батька або предка: наприклад, Петренко — син Петра.",
@@ -25,6 +28,7 @@
         "Дослідження прізвищ поєднує кілька наук. Для вивчення їхнього походження використовують знання з мовознавства, історії, географії, генеалогії та антропоніміки."
     ];
 
+    // П’ять палітр кольорів для карти
     const HEAT_PALETTES = {
         orange: [
             { stop: 0, color: [255, 248, 235] },
@@ -54,11 +58,13 @@
     };
     const PALETTE_NAMES = Object.keys(HEAT_PALETTES);
 
+    // Поточний стан сторінки
     let regions = [];
     let currentResult = null;
     let currentRegionView = null;
     let currentPaletteName = null;
 
+    // Заголовок над картою
     function regionLabel(region) {
         return regionNames[region.id] || region.id;
     }
@@ -80,17 +86,20 @@
         }
     }
 
+    // Цікавий факт на початку
     function showPlaceholder() {
         const fact = FUN_FACTS[Math.floor(Math.random() * FUN_FACTS.length)];
         infoPanel.innerHTML = `<p class="info-placeholder info-fact">${fact}</p>`;
     }
 
+    // Вибір палітри (щоразу нова)
     function pickNextPalette() {
         const choices = PALETTE_NAMES.filter((name) => name !== currentPaletteName);
         currentPaletteName = choices[Math.floor(Math.random() * choices.length)];
         return HEAT_PALETTES[currentPaletteName];
     }
 
+    // Колір області залежно від частки носіїв
     function heatColor(ratio, stops) {
         const clamped = Math.max(0, Math.min(1, ratio));
         let lower = stops[0];
@@ -109,6 +118,7 @@
         return `rgb(${rgb.join(", ")})`;
     }
 
+    // Розфарбування карти
     function colorRegions(result) {
         if (!result) {
             regions.forEach((path) => {
@@ -126,6 +136,7 @@
         });
     }
 
+    // Панель відомостей про прізвище
     function renderInfo(result) {
         if (!result) {
             infoPanel.innerHTML = `
@@ -145,6 +156,7 @@
             <p id="regionInsight" class="region-insight"></p>`;
     }
 
+    // Панель відомостей про область (по кліку)
     function regionRanking(regionId) {
         return surnames
             .map((item) => ({ surname: item.surname, count: item.regions[regionId] || 0 }))
@@ -177,6 +189,7 @@
             <p id="regionInsight" class="region-insight"></p>`;
     }
 
+    // Пошук і підказки
     function hideSuggestions() {
         suggestionsEl.hidden = true;
         suggestionsEl.innerHTML = "";
@@ -220,6 +233,7 @@
         suggestionsEl.hidden = false;
     }
 
+    // Події областей карти: наведення і клік
     function resetHover() {
         regionNameEl.textContent = idleHeading();
         setInsight("");
@@ -242,6 +256,7 @@
         });
     }
 
+    // Запуск, коли карта завантажилась
     function onMapReady(mapRegions) {
         regions = mapRegions;
         regions.forEach(bindRegionEvents);
@@ -253,6 +268,7 @@
         }
     }
 
+    // Початковий стан сторінки
     if (surnames.length === 0) {
         infoPanel.innerHTML = `
             <h2>Не вдалося завантажити дані</h2>
@@ -261,6 +277,7 @@
         showPlaceholder();
     }
 
+    // Кнопка пошуку і клавіша Enter
     searchBtn.addEventListener("click", searchSurname);
     inputEl.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {

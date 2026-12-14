@@ -1,11 +1,14 @@
 (function () {
     "use strict";
 
+    // Спільні функції сайту (на інших сторінках доступні як Site)
     const SVG_NS = "http://www.w3.org/2000/svg";
 
+    // Скорочення для пошуку елементів на сторінці
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
+    // Числа: розбір і форматування
     function toNumber(countText) {
         return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
     }
@@ -18,10 +21,12 @@
         return (fraction * 100).toFixed(1).replace(".", ",");
     }
 
+    // Поточна тема
     function currentTheme() {
         return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }
 
+    // Рейтинг прізвищ за кількістю носіїв
     function buildRankIndex(surnames) {
         const index = new Map();
         surnames
@@ -31,6 +36,7 @@
         return index;
     }
 
+    // Кольори карти залежно від теми
     function mapCss(theme) {
         const dark = theme === "dark";
         return `
@@ -46,6 +52,7 @@
             }`;
     }
 
+    // Підключення SVG-карти і пошук її областей
     function loadMap(mapObject, onReady) {
         let initialized = false;
 
@@ -73,6 +80,7 @@
         initialize();
     }
 
+    // Усе потрібне віддаємо на інші сторінки через об’єкт Site
     window.Site = {
         $,
         $$,

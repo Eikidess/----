@@ -1,4 +1,5 @@
 (function () {
+    // Беремо збережену тему або системну (світла / темна) ще до показу сторінки
     var stored = null;
     try {
         stored = localStorage.getItem("site-theme");

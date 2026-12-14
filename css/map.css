@@ -1,3 +1,4 @@
+/* Пошук над картою */
 .search-section {
     padding: 24px 32px 8px;
 }
@@ -70,6 +71,7 @@
     box-shadow: 0 8px 20px var(--button-shadow-hover);
 }
 
+/* Карта і панель відомостей */
 .content {
     display: flex;
     gap: 20px;
@@ -77,6 +79,7 @@
     flex-wrap: wrap;
 }
 
+/* Блок із картою */
 .map-block {
     flex: 2;
     min-width: 340px;
@@ -92,6 +95,7 @@
     transition: background 0.3s ease;
 }
 
+/* Панель відомостей */
 .info-block {
     flex: 1;
     min-width: 280px;
@@ -115,6 +119,7 @@
     border: 0;
 }
 
+/* Заголовок над картою */
 #region-name {
     margin: 0 0 12px;
     font-size: 1.1rem;
@@ -159,6 +164,7 @@
     display: none;
 }
 
+/* Для телефону й планшета (до 900px) */
 @media (max-width: 900px) {
     .search-section,
     .content {
@@ -180,6 +186,7 @@
     }
 }
 
+/* Для телефону (до 520px) */
 @media (max-width: 520px) {
     .search-section input {
         min-width: 0;
