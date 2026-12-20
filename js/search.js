@@ -32,7 +32,7 @@
     function updateSuggestions() {
         message.textContent = "";
 
-        // АЛГОРИТМ А1 — підказки: беремо прізвища, що починаються з введених літер (startsWith), не більше 8 (slice).
+        // Алгоритм «підказки»: беремо прізвища, що починаються з введених літер (startsWith), не більше 8 (slice).
         const query = input.value.trim().toLowerCase();
         const matches = query
             ? surnames.filter((item) => item.surname.toLowerCase().startsWith(query)).slice(0, MAX_SUGGESTIONS)
@@ -72,9 +72,14 @@
         } else if (count && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
             event.preventDefault();
             const step = event.key === "ArrowDown" ? 1 : -1;
-            // АЛГОРИТМ А2 — рух по підказках по колу. ФОРМУЛА (2.1): i′ = (i + s + n) mod n.
+            // Алгоритм «рух по підказках по колу», формула (2.1): i′ = (i + s + n) mod n.
             // Додаючи n, не даємо індексу стати від’ємним (з першого пункту вгору — на останній).
-            activeIndex = (activeIndex + step + count) % count;
+            if (activeIndex === -1 && step === -1) {
+                // Пункт ще не вибрано: стрілка вгору веде одразу на останній
+                activeIndex = count - 1;
+            } else {
+                activeIndex = (activeIndex + step + count) % count;
+            }
             highlightActive();
         }
     });
@@ -94,13 +99,13 @@
             return;
         }
 
-        // АЛГОРИТМ А3 — точний пошук у базі без урахування великих і малих літер.
+        // Алгоритм «точний пошук»: збіг шукаємо без урахування великих і малих літер.
         const exact = surnames.find((item) => item.surname.toLowerCase() === typed.toLowerCase());
         if (exact) {
             openMap(exact.surname);
         } else {
             hideSuggestions();
-            message.textContent = `Прізвища «${typed}» поки немає в базі. Спробуйте інше.`;
+            message.textContent = `Прізвища «${typed}» поки немає в наборі даних. Спробуйте інше.`;
         }
     });
 

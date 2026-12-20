@@ -11,13 +11,14 @@
         }
 
         const root = document.documentElement;
-        // АЛГОРИТМ А28 — перемикання теми: темна стає світлою, світла — темною; вибір зберігаємо в localStorage.
+        // Алгоритм «перемикання теми»: темна стає світлою, світла — темною; вибір зберігаємо в localStorage.
         const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         root.setAttribute("data-theme", next);
 
         try {
             localStorage.setItem(STORAGE_KEY, next);
         } catch (error) {
+            // Сховище може бути недоступним, тоді тема просто не запам’ятається
         }
 
         document.dispatchEvent(new CustomEvent("themechange", { detail: next }));

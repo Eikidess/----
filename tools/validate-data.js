@@ -31,18 +31,18 @@
         const seen = new Set();
 
         data.forEach((item, index) => {
-            const name = item.surname || `запис №${index + 1}`;
+            const name = item.surname || `елемент №${index + 1}`;
 
             ["surname", "origin", "type", "suffix", "region", "count"].forEach((field) => {
                 if (typeof item[field] !== "string" || item[field].trim() === "") {
-                    report(`${name}: порожнє або відсутнє поле «${field}».`);
+                    report(`${name}: порожня або відсутня властивість «${field}».`);
                 }
             });
 
-            // АЛГОРИТМ А31 — пошук повторів: Set запам’ятовує прізвища, які вже траплялись.
+            // Алгоритм «пошук повторів»: Set запам’ятовує прізвища, які вже траплялись.
             const key = String(item.surname).toLowerCase();
             if (seen.has(key)) {
-                report(`${name}: прізвище повторюється в базі.`);
+                report(`${name}: прізвище повторюється в наборі даних.`);
             }
             seen.add(key);
 
@@ -51,7 +51,7 @@
             }
 
             if (!item.regions || typeof item.regions !== "object") {
-                report(`${name}: відсутній об'єкт «regions».`);
+                report(`${name}: відсутня властивість «regions».`);
                 return;
             }
 
@@ -61,17 +61,17 @@
 
             const values = Object.values(item.regions);
             if (values.some((value) => !Number.isInteger(value) || value < 0)) {
-                report(`${name}: значення областей мають бути цілими невід'ємними числами.`);
+                report(`${name}: значення по областях мають бути цілими невід’ємними числами.`);
                 return;
             }
 
-            // АЛГОРИТМ А29 — перевірка суми: додаємо значення всіх областей (reduce); сума має дорівнювати count.
+            // Алгоритм «перевірка суми»: додаємо значення всіх областей (reduce); сума має дорівнювати count.
             const sum = values.reduce((total, value) => total + value, 0);
             if (sum !== toNumber(item.count)) {
                 report(`${name}: сума областей (${sum}) не дорівнює «count» (${item.count}).`);
             }
 
-            // АЛГОРИТМ А30 — область-максимум: reduce порівнює значення й залишає більше; результат має збігатися з полем region.
+            // Алгоритм «область-максимум»: reduce порівнює значення й залишає більше; результат має збігатися з полем region.
             const topId = keys.reduce((best, id) => (item.regions[id] > item.regions[best] ? id : best), keys[0]);
             if (window.REGION_NAMES[topId] !== item.region) {
                 report(`${name}: «region» має бути «${window.REGION_NAMES[topId]}» (область з найбільшим числом), а не «${item.region}».`);
@@ -117,7 +117,7 @@
 
     if (problems.length === 0) {
         status.className = "status ok";
-        status.textContent = `Усе гаразд: прізвищ у базі — ${surnameCount}, наборів даних ліцею — ${classCount}.`;
+        status.textContent = `Усе гаразд: прізвищ у наборі даних — ${surnameCount}, наборів даних ліцею — ${classCount}.`;
     } else {
         status.className = "status fail";
         status.textContent = `Знайдено проблем: ${problems.length}`;
