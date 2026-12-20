@@ -1,12 +1,11 @@
 (function () {
     "use strict";
 
-    // Дані і підготовка
+    // дані ліцею і топ-100
     const { $, $$, surnames: ukraine, toNumber, formatNumber, formatPercent, buildRankIndex } = window.Site;
 
     const lyceum = window.lyceumData;
 
-    // Дані, які готують блоки й використовує анімація
     let kpiItems = [];
     let donutPercent = 0;
 
@@ -15,7 +14,7 @@
         return;
     }
 
-    // Групи за походженням (кольори діаграм)
+    // групи за походженням — від них беруться кольори діаграм
     const CATEGORIES = [
         { id: "names", label: "Від особових імен", color: "var(--c-names)" },
         { id: "professions", label: "Від занять і професій", color: "var(--c-prof)" },
@@ -34,7 +33,7 @@
         "Етнонімічне прізвище": "place"
     };
 
-    // Групи за закінченням
+    // групи за закінченням
     const SUFFIX_GROUPS = [
         { id: "enko", label: "-енко", color: "var(--c-names)" },
         { id: "uk", label: "-ук / -чук / -юк", color: "var(--c-prof)" },
@@ -46,7 +45,6 @@
     const LABEL_UA_COUNT = "Україна, за прізвищами";
     const LABEL_UA_WEIGHT = "Україна, за носіями";
 
-    // Підрахунок для ліцею і для України
     const classes = lyceum.classes;
     const lyceumByCategory = {};
     CATEGORIES.forEach((category) => {
@@ -54,7 +52,6 @@
     });
     const lyceumUkrainian = CATEGORIES.reduce((sum, category) => sum + lyceumByCategory[category.id], 0);
     const lyceumRows = classes.reduce((sum, item) => sum + item.rows, 0);
-    // Алгоритм «підрахунок для ліцею»: українські = сума прізвищ за групами; іншомовні = усі прізвища − українські.
     const lyceumForeign = lyceumRows - lyceumUkrainian;
 
     const ukraineByCategory = {};
@@ -71,19 +68,17 @@
         }
         const carriers = toNumber(item.count);
         ukraineByCategory[categoryId] += 1;
-        // Алгоритм «два способи рахувати Україну»: за прізвищами (кожне = 1) і за носіями (кожне = кількість його носіїв).
         ukraineWeighted[categoryId] += carriers;
         ukraineCarriers += carriers;
     });
 
     const ukraineIndex = buildRankIndex(ukraine);
 
-    // Спільні прізвища ліцею й топ-100
+    // спільні прізвища ліцею й топ-100
     const matches = [];
     classes.forEach((classItem) => {
         CATEGORIES.forEach((category) => {
             classItem.groups[category.id].forEach((name) => {
-                // Алгоритм «спільні прізвища»: кожне прізвище ліцею шукаємо в рейтингу топ-100, потім сортуємо за місцем.
                 const found = ukraineIndex.get(name.toLowerCase());
                 if (found) {
                     matches.push({ name, category, rank: found.rank, count: found.count });
@@ -93,9 +88,7 @@
     });
     matches.sort((a, b) => a.rank - b.rank);
 
-    // Визначення суфікса
-    // Алгоритм «суфікс за закінченням»: регулярні вирази (наприклад, /[еє]нко$/ — «закінчується на -енко»);
-    // порядок перевірок важливий: перший збіг вирішує.
+    // суфікс за закінченням: перший збіг вирішує, тому порядок важливий
     function suffixOfName(name) {
         const lower = name.toLowerCase();
         if (/[еє]нко$/.test(lower)) {
@@ -139,7 +132,6 @@
         ukraineSuffixWeighted[id] += toNumber(item.count);
     });
 
-    // Спільні частини діаграм (рядки, легенда)
     function renderBarRows(rows) {
         return rows.map((row) => `
             <div class="bar-row">
@@ -159,9 +151,8 @@
             .join("");
     }
 
-    // Блок 1: чотири показники
+    // блок 1: чотири числа
     function initKpis() {
-        // Алгоритм «відсотки»: частка = частина / ціле × 100; toFixed(1) залишає один знак, крапка замінюється комою.
         const items = [
             { value: lyceumRows, decimals: 0, label: "прізвищ розібрано в курсовій роботі" },
             { value: (lyceumUkrainian / lyceumRows) * 100, decimals: 1, suffix: "%", label: `мають українське походження (${lyceumUkrainian})` },
@@ -178,7 +169,7 @@
         kpiItems = items;
     }
 
-    // Анімація чисел
+    // числа «ростуть» плавно: швидко на початку, повільно в кінці
     function animateKpis() {
         const host = $("#kpis");
         kpiItems.forEach((item, i) => {
@@ -186,8 +177,6 @@
             const duration = 1100;
             const start = performance.now();
             function frame(now) {
-                // Алгоритм «плавне зростання числа»: progress = час, що минув / тривалість (від 0 до 1);
-                // eased = 1 − (1 − progress)³ — спочатку швидко, наприкінці повільно; показуємо значення × eased.
                 const progress = Math.min(1, (now - start) / duration);
                 const eased = 1 - Math.pow(1 - progress, 3);
                 const current = item.value * eased;
@@ -200,7 +189,7 @@
         });
     }
 
-    // Блок 2: перша діаграма — походження
+    // блок 2: походження
     function initCategoryChart() {
         renderStaticLegend($("#catLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -234,7 +223,7 @@
         $("#catChart").innerHTML = renderBarRows(rows);
     }
 
-    // Блок 3: друга діаграма — склад вибірки
+    // блок 3: склад вибірки
     function initStackChart() {
         const legendHost = $("#stackLegend");
         const chart = $("#stackChart");
@@ -256,7 +245,6 @@
             .concat([{ category: FOREIGN, count: lyceumForeign }])
             .filter((segment) => segment.count > 0);
 
-        // Алгоритм «ширина сегмента смуги»: кількість у групі / усього × 100 %.
         chart.innerHTML = `
             <div class="stack-row">
                 <div class="stack-bar">
@@ -310,10 +298,9 @@
         });
     }
 
-    // Блок 4: кругова діаграма
+    // блок 4: кільце
     function initDonut() {
-        // Алгоритм «кільцева діаграма», формула (2.5): r = 100 / (2π) ≈ 15,9155, тому довжина кола дорівнює 100
-        // і відсоток можна підставляти в stroke-dasharray безпосередньо.
+        // формула (2.5): r = 100 / (2π), тоді довжина кола дорівнює 100 і відсоток можна ставити в dasharray
         const share = lyceumUkrainian / lyceumRows;
         const ukrainianPercent = share * 100;
         const host = $("#donutWrap");
@@ -336,20 +323,18 @@
         donutPercent = ukrainianPercent;
     }
 
-    // Анімація кільця
     function animateDonut() {
         const ukrainianPercent = donutPercent;
         const foreignPercent = 100 - ukrainianPercent;
         const ukr = $("#donutUkr");
         const foreign = $("#donutForeign");
 
-        // Дуга українських = p, пропуск = 100 − p; другу дугу зсуваємо на −p, щоб вона починалась там, де закінчилась перша.
         ukr.style.strokeDasharray = `${ukrainianPercent} ${100 - ukrainianPercent}`;
         foreign.style.strokeDasharray = `${foreignPercent} ${100 - foreignPercent}`;
         foreign.style.strokeDashoffset = `-${ukrainianPercent}`;
     }
 
-    // Блок 5: діаграма закінчень
+    // блок 5: закінчення
     function initSuffixChart() {
         renderStaticLegend($("#sufLegend"), [
             { label: LABEL_LYCEUM, color: "var(--c-ly)" },
@@ -357,7 +342,6 @@
             { label: LABEL_UA_WEIGHT, color: "var(--c-ua2)" }
         ]);
 
-        // Формула: частка групи = кількість у групі / сума всіх груп (окремо для ліцею, України за прізвищами й за носіями).
         const lyceumTotal = Object.values(lyceumSuffix).reduce((sum, value) => sum + value, 0);
         const ukraineTotal = Object.values(ukraineSuffix).reduce((sum, value) => sum + value, 0);
         const weightedTotal = Object.values(ukraineSuffixWeighted).reduce((sum, value) => sum + value, 0);
@@ -373,9 +357,8 @@
         $("#sufChart").innerHTML = renderBarRows(rows);
     }
 
-    // Блок 6: спільні прізвища
+    // блок 6: спільні прізвища
     function initMatches() {
-        // Формула: частка спільних прізвищ = спільні / українські прізвища ліцею.
         const share = matches.length / lyceumUkrainian;
         $("#matchLead").textContent =
             `${matches.length} із ${lyceumUkrainian} українських прізвищ ліцеїстів (${formatPercent(share)}%) входять до сотні найпоширеніших прізвищ України. Біля кожного — місце в рейтингу та кількість носіїв.`;
@@ -387,7 +370,7 @@
             </div>`).join("");
     }
 
-    // Поява блоків і діаграм при прокручуванні
+    // поява блоків при прокручуванні
     function initScrollEffects() {
         const reveals = $$(".reveal");
         const charts = $$(".chart");
@@ -408,7 +391,6 @@
             return;
         }
 
-        // Алгоритм «поява блоків при прокручуванні»: IntersectionObserver спрацьовує, коли видно 6 % блока.
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -418,7 +400,6 @@
         }, { threshold: 0.06 });
         reveals.forEach((element) => revealObserver.observe(element));
 
-        // Діаграма запускається, коли видно 25 % її висоти; після запуску спостереження знімається (unobserve), тож анімація не повторюється.
         const chartObserver = new IntersectionObserver((entries, observer) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -430,7 +411,7 @@
         charts.forEach((element) => chartObserver.observe(element));
     }
 
-    // Запуск усіх блоків
+    // запускаємо все
     initKpis();
     initCategoryChart();
     initStackChart();

@@ -79,7 +79,6 @@
     flex-wrap: wrap;
 }
 
-/* Блок із картою */
 .map-block {
     flex: 2;
     min-width: 340px;

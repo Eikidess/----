@@ -1,16 +1,14 @@
 (function () {
     "use strict";
 
-    // Спільні функції сайту (на інших сторінках доступні як Site)
+    // спільні функції (на інших сторінках — Site)
     const SVG_NS = "http://www.w3.org/2000/svg";
 
-    // Скорочення для пошуку елементів на сторінці
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-    // Числа: розбір і форматування
+    // числа
     function toNumber(countText) {
-        // Алгоритм «число з тексту»: у «106 340» прибираємо все, що не цифра, і отримуємо 106340.
         return parseInt(String(countText).replace(/\D/g, ""), 10) || 0;
     }
 
@@ -22,23 +20,21 @@
         return (fraction * 100).toFixed(1).replace(".", ",");
     }
 
-    // Поточна тема
     function currentTheme() {
         return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }
 
-    // Рейтинг прізвищ за кількістю носіїв
+    // рейтинг прізвищ за кількістю носіїв
     function buildRankIndex(surnames) {
         const index = new Map();
         surnames
             .map((item) => ({ name: item.surname, count: toNumber(item.count) }))
-            // Алгоритм «рейтинг топ-100»: сортуємо за кількістю носіїв; місце прізвища = номер у списку + 1.
             .sort((a, b) => b.count - a.count)
             .forEach((item, i) => index.set(item.name.toLowerCase(), { rank: i + 1, count: item.count }));
         return index;
     }
 
-    // Кольори карти залежно від теми
+    // кольори карти для теми
     function mapCss(theme) {
         const dark = theme === "dark";
         return `
@@ -54,10 +50,9 @@
             }`;
     }
 
-    // Підключення SVG-карти і пошук її областей
+    // підключення SVG-карти
     function loadMap(mapObject, onReady) {
-        // Алгоритм «чекаємо завантаження карти»: initialize() запускається і одразу, і після події load;
-        // прапорець initialized не дозволяє виконати підготовку двічі.
+        // initialize() викликаємо і одразу, і після load; initialized не дає виконати двічі
         let initialized = false;
 
         function initialize() {
@@ -84,7 +79,7 @@
         initialize();
     }
 
-    // Усе потрібне віддаємо на інші сторінки через об’єкт Site
+    // віддаємо на інші сторінки
     window.Site = {
         $,
         $$,

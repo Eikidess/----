@@ -34,7 +34,6 @@
     --c-ua2: #2dd4bf;
 }
 
-/* Плавне прокручування до блоків */
 html {
     scroll-behavior: smooth;
 }
@@ -283,7 +282,6 @@ html {
     }
 }
 
-/* Підписи з прізвищами */
 .pill-list {
     display: flex;
     flex-wrap: wrap;
@@ -797,7 +795,6 @@ html {
     line-height: 1.4;
 }
 
-/* Легенда діаграм */
 .legend {
     display: flex;
     flex-wrap: wrap;

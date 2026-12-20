@@ -39,7 +39,6 @@
                 }
             });
 
-            // Алгоритм «пошук повторів»: Set запам’ятовує прізвища, які вже траплялись.
             const key = String(item.surname).toLowerCase();
             if (seen.has(key)) {
                 report(`${name}: прізвище повторюється в наборі даних.`);
@@ -65,13 +64,12 @@
                 return;
             }
 
-            // Алгоритм «перевірка суми»: додаємо значення всіх областей (reduce); сума має дорівнювати count.
+            // сума по областях має дорівнювати загальній кількості носіїв
             const sum = values.reduce((total, value) => total + value, 0);
             if (sum !== toNumber(item.count)) {
                 report(`${name}: сума областей (${sum}) не дорівнює «count» (${item.count}).`);
             }
 
-            // Алгоритм «область-максимум»: reduce порівнює значення й залишає більше; результат має збігатися з полем region.
             const topId = keys.reduce((best, id) => (item.regions[id] > item.regions[best] ? id : best), keys[0]);
             if (window.REGION_NAMES[topId] !== item.region) {
                 report(`${name}: «region» має бути «${window.REGION_NAMES[topId]}» (область з найбільшим числом), а не «${item.region}».`);

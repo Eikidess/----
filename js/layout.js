@@ -1,10 +1,8 @@
 (function () {
     "use strict";
 
-    // Назва сайту
     const SITE_TITLE = "Походження українських прізвищ";
 
-    // Пункти меню
     const NAV_ITEMS = [
         { href: "index.html", label: "Пошук" },
         { href: "map.html", label: "Карта" },
@@ -12,10 +10,8 @@
         { href: "compare.html", label: "Порівняння" }
     ];
 
-    // Спільні атрибути значків
     const SVG_ATTRS = 'viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
 
-    // Кнопка зміни теми (сонце / місяць)
     function themeToggle(extraClass) {
         return `
             <button id="themeToggle" class="theme-toggle ${extraClass}" type="button" aria-label="Перемкнути тему оформлення">
@@ -36,12 +32,11 @@
             </button>`;
     }
 
-    // Назва поточної сторінки (щоб підсвітити пункт меню)
     function currentFile() {
         return window.location.pathname.split("/").pop() || "index.html";
     }
 
-    // Шапка: заголовок, кнопка теми і меню
+    // шапка сайту
     const header = document.getElementById("siteHeader");
     if (header) {
         const file = currentFile();
@@ -57,7 +52,7 @@
             <nav>${links}</nav>`;
     }
 
-    // Окрема кнопка теми для сторінки пошуку
+    // кнопка теми для сторінки пошуку
     const floating = document.getElementById("themeFloat");
     if (floating) {
         floating.innerHTML = themeToggle("theme-float");

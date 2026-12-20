@@ -36,7 +36,6 @@
     background: var(--card-bg);
 }
 
-/* Вступний текст */
 .finder-intro {
     width: min(700px, 100%);
     margin: 0 0 18px;
@@ -132,7 +131,6 @@
     border-radius: 18px;
 }
 
-/* Повідомлення під полем */
 .finder-msg {
     min-height: 1.4em;
     margin: 0;

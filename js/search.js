@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    // Елементи сторінки і налаштування
+    // елементи сторінки
     const { $, surnames } = window.Site;
 
     const form = $("#finderForm");
@@ -13,12 +13,11 @@
 
     let activeIndex = -1;
 
-    // Перехід на карту з вибраним прізвищем
     function openMap(surname) {
         window.location.href = "map.html?q=" + encodeURIComponent(surname);
     }
 
-    // Підказки (випадаючий список)
+    // список підказок
     function hideSuggestions() {
         list.hidden = true;
         list.innerHTML = "";
@@ -32,7 +31,6 @@
     function updateSuggestions() {
         message.textContent = "";
 
-        // Алгоритм «підказки»: беремо прізвища, що починаються з введених літер (startsWith), не більше 8 (slice).
         const query = input.value.trim().toLowerCase();
         const matches = query
             ? surnames.filter((item) => item.surname.toLowerCase().startsWith(query)).slice(0, MAX_SUGGESTIONS)
@@ -58,12 +56,11 @@
         activeIndex = -1;
     }
 
-    // Події поля введення
     input.addEventListener("input", updateSuggestions);
     input.addEventListener("focus", updateSuggestions);
     input.addEventListener("blur", hideSuggestions);
 
-    // Клавіатура: стрілки ↑ ↓ та Esc
+    // стрілки і Esc
     input.addEventListener("keydown", (event) => {
         const count = list.children.length;
 
@@ -72,19 +69,18 @@
         } else if (count && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
             event.preventDefault();
             const step = event.key === "ArrowDown" ? 1 : -1;
-            // Алгоритм «рух по підказках по колу», формула (2.1): i′ = (i + s + n) mod n.
-            // Додаючи n, не даємо індексу стати від’ємним (з першого пункту вгору — на останній).
             if (activeIndex === -1 && step === -1) {
-                // Пункт ще не вибрано: стрілка вгору веде одразу на останній
+                // нічого ще не вибрано — стрілка вгору веде на останній пункт
                 activeIndex = count - 1;
             } else {
+                // формула (2.1): рух по колу, i′ = (i + s + n) mod n
                 activeIndex = (activeIndex + step + count) % count;
             }
             highlightActive();
         }
     });
 
-    // Натискання Enter або кнопки пошуку
+    // Enter або кнопка пошуку
     form.addEventListener("submit", (event) => {
         event.preventDefault();
 
@@ -99,7 +95,6 @@
             return;
         }
 
-        // Алгоритм «точний пошук»: збіг шукаємо без урахування великих і малих літер.
         const exact = surnames.find((item) => item.surname.toLowerCase() === typed.toLowerCase());
         if (exact) {
             openMap(exact.surname);
@@ -109,6 +104,6 @@
         }
     });
 
-    // Курсор одразу в полі пошуку
+    // курсор одразу в полі
     input.focus();
 })();

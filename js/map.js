@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    // Елементи сторінки
+    // елементи сторінки
     const { $, surnames, regionNames, formatNumber, loadMap } = window.Site;
 
     const regionNameEl = $("#region-name");
@@ -11,13 +11,11 @@
     const suggestionsEl = $("#suggestions");
     const mapObject = $("#ukraineMap");
 
-    // Заголовок над картою за замовчуванням
     const DEFAULT_HEADING = "Наведіть курсор на область або введіть прізвище";
 
-    // Скільки підказок показувати під полем пошуку
     const MAX_SUGGESTIONS = 8;
 
-    // Цікаві факти (показуються до пошуку)
+    // цікаві факти
     const FUN_FACTS = [
         "Українські прізвища часто пов’язані з професіями. Наприклад, прізвища Мельник, Коваль, Бондар та Швець походять від назв ремесел і професій.",
         "Суфікс -енко є одним із найхарактерніших для українських прізвищ. Спочатку він часто вказував на походження людини від батька або предка: наприклад, Петренко — син Петра.",
@@ -31,7 +29,7 @@
         "Дослідження прізвищ поєднує кілька наук. Для вивчення їхнього походження використовують знання з мовознавства, історії, географії, генеалогії та антропоніміки."
     ];
 
-    // П’ять палітр кольорів для карти
+    // п’ять палітр для карти
     const HEAT_PALETTES = {
         orange: [
             { stop: 0, color: [255, 248, 235] },
@@ -61,13 +59,12 @@
     };
     const PALETTE_NAMES = Object.keys(HEAT_PALETTES);
 
-    // Поточний стан сторінки
+    // стан сторінки
     let regions = [];
     let currentResult = null;
     let currentRegionView = null;
     let currentPaletteName = null;
 
-    // Заголовок над картою
     function regionLabel(region) {
         return regionNames[region.id] || region.id;
     }
@@ -89,25 +86,19 @@
         }
     }
 
-    // Цікавий факт на початку
     function showPlaceholder() {
-        // Алгоритм «випадковий вибір»: Math.random() дає число від 0 до 1,
-        // множимо на кількість фактів і відкидаємо дріб (Math.floor) — виходить номер факту.
         const fact = FUN_FACTS[Math.floor(Math.random() * FUN_FACTS.length)];
         infoPanel.innerHTML = `<p class="info-placeholder info-fact">${fact}</p>`;
     }
 
-    // Вибір палітри (щоразу нова)
     function pickNextPalette() {
-        // Алгоритм «нова палітра щоразу інша»: виключаємо поточну й випадково беремо одну з решти.
         const choices = PALETTE_NAMES.filter((name) => name !== currentPaletteName);
         currentPaletteName = choices[Math.floor(Math.random() * choices.length)];
         return HEAT_PALETTES[currentPaletteName];
     }
 
-    // Колір області залежно від частки носіїв
+    // колір області залежно від частки носіїв
     function heatColor(ratio, stops) {
-        // Алгоритм «колір за часткою»: обмежуємо частку межами від 0 до 1 і шукаємо відрізок палітри, до якого вона належить.
         const clamped = Math.max(0, Math.min(1, ratio));
         let lower = stops[0];
         let upper = stops[stops.length - 1];
@@ -120,13 +111,13 @@
             }
         }
 
-        // Формула (2.3): u = (t − t₁) / (t₂ − t₁);  C = round(C₁ + (C₂ − C₁) · u) — окремо для R, G і B.
+        // формула (2.3): лінійне змішування двох кольорів, окремо для R, G і B
         const local = (clamped - lower.stop) / (upper.stop - lower.stop);
         const rgb = lower.color.map((channel, i) => Math.round(channel + (upper.color[i] - channel) * local));
         return `rgb(${rgb.join(", ")})`;
     }
 
-    // Розфарбування карти
+    // розфарбування карти
     function colorRegions(result) {
         if (!result) {
             regions.forEach((path) => {
@@ -136,8 +127,7 @@
         }
 
         const stops = pickNextPalette();
-        // Алгоритм «частка від найбільшого», формула (2.2): t = n / M, де M — найбільша кількість носіїв серед областей;
-        // одиниця в Math.max захищає від ділення на нуль.
+        // формула (2.2): t = n / M, де M — найбільше значення; одиниця в Math.max, щоб не ділити на нуль
         const maxCount = Math.max(...Object.values(result.regions), 1);
 
         regions.forEach((path) => {
@@ -146,7 +136,7 @@
         });
     }
 
-    // Панель відомостей про прізвище
+    // панель про прізвище
     function renderInfo(result) {
         if (!result) {
             infoPanel.innerHTML = `
@@ -166,11 +156,10 @@
             <p id="regionInsight" class="region-insight"></p>`;
     }
 
-    // Панель відомостей про область (по кліку)
+    // панель про область (по кліку)
     function regionRanking(regionId) {
         return surnames
             .map((item) => ({ surname: item.surname, count: item.regions[regionId] || 0 }))
-            // Алгоритм «рейтинг прізвищ області»: сортування за спаданням кількості носіїв (перше — найпоширеніше).
             .sort((a, b) => b.count - a.count);
     }
 
@@ -200,7 +189,7 @@
             <p id="regionInsight" class="region-insight"></p>`;
     }
 
-    // Пошук і підказки
+    // пошук і підказки
     function hideSuggestions() {
         suggestionsEl.hidden = true;
         suggestionsEl.innerHTML = "";
@@ -209,10 +198,8 @@
     function searchSurname() {
         hideSuggestions();
 
-        // Алгоритм «точний пошук»: збіг шукаємо без урахування великих і малих літер.
         const query = inputEl.value.trim().toLowerCase();
         if (!query) {
-            // Порожнє поле: повертаємо початковий стан сторінки
             currentResult = null;
             colorRegions(null);
             showPlaceholder();
@@ -228,7 +215,6 @@
     }
 
     function updateSuggestions() {
-        // Алгоритм «підказки»: беремо прізвища, що починаються з введених літер (startsWith), не більше 8 (slice).
         const query = inputEl.value.trim().toLowerCase();
         const matches = query
             ? surnames.filter((item) => item.surname.toLowerCase().startsWith(query)).slice(0, MAX_SUGGESTIONS)
@@ -254,7 +240,7 @@
         suggestionsEl.hidden = false;
     }
 
-    // Події областей карти: наведення і клік
+    // наведення на область і клік
     function resetHover() {
         regionNameEl.textContent = idleHeading();
         setInsight("");
@@ -277,7 +263,7 @@
         });
     }
 
-    // Запуск, коли карта завантажилась
+    // старт, коли карта завантажилась
     function onMapReady(mapRegions) {
         regions = mapRegions;
         regions.forEach(bindRegionEvents);
@@ -289,7 +275,6 @@
         }
     }
 
-    // Початковий стан сторінки
     if (surnames.length === 0) {
         infoPanel.innerHTML = `
             <h2>Не вдалося завантажити дані</h2>
@@ -298,7 +283,6 @@
         showPlaceholder();
     }
 
-    // Кнопка пошуку і клавіша Enter
     searchBtn.addEventListener("click", searchSurname);
     inputEl.addEventListener("keydown", (event) => {
         if (event.key === "Enter") {

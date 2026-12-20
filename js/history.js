@@ -1,10 +1,10 @@
 (function () {
     "use strict";
 
-    // Дані і спільні функції
+    // дані і спільні функції
     const { $, $$, surnames, regionNames, formatNumber, formatPercent, buildRankIndex, currentTheme, loadMap } = window.Site;
 
-    // Вкладки (використовуються в кількох блоках)
+    // вкладки — вони потрібні в кількох блоках
     function makeTabs(host, tabs, renderPanel) {
         host.innerHTML = '<div class="chips" role="tablist"></div><div class="tab-panel" aria-live="polite"></div>';
         const bar = host.firstElementChild;
@@ -36,7 +36,7 @@
         select(tabs[0].id);
     }
 
-    // Блок 1: імена слов’ян — дані для карток
+    // блок 1: імена
     const NAME_GROUPS = [
         {
             title: "Одноосновні",
@@ -75,7 +75,7 @@
         }
     ];
 
-    // Блок 1: картки, що перевертаються
+    // картки, що перевертаються
     function initNameCards() {
         const host = $("#nameCards");
         host.innerHTML = NAME_GROUPS.map((group) => `
@@ -117,7 +117,7 @@
         });
     }
 
-    // Блок 1: імена після 988 року (вкладки)
+    // імена після 988 року
     const CHRISTIAN_NAMES = {
         greek: {
             label: "З грецької",
@@ -141,7 +141,6 @@
             </div>`);
     }
 
-    // Блок 1: від імен до прізвищ
     function initNameToSurname() {
         const pairs = [
             ["Іван", "Іваненко, Іванчук, Іванюк"],
@@ -154,7 +153,7 @@
             .join("");
     }
 
-    // Блок 2: від імені до прізвища (повзунок з етапами)
+    // блок 2: повзунок з етапами
     const STAGES = [
         {
             tick: "до XV ст.",
@@ -188,7 +187,6 @@
         const body = $("#stageBody");
 
         ticks.innerHTML = STAGES
-            // Алгоритм «позиція мітки на повзунку»: index / (кількість етапів − 1) × 100 %.
             .map((stage, index) => `<button type="button" class="tick" data-i="${index}" style="--pos:${(index / (STAGES.length - 1)) * 100}%">${stage.tick}</button>`)
             .join("");
 
@@ -217,7 +215,7 @@
         show(0);
     }
 
-    // Блок 2: вкладки «Навіщо знадобилися прізвища»
+    // вкладки
     function initReasons() {
         const reasons = {
             handy: ["Зручність", "За прізвищем можна було відрізнити кількох людей з однаковим ім’ям, наприклад двох Іванів в одному селі."],
@@ -232,7 +230,6 @@
         );
     }
 
-    // Блок 2: вкладки «Які були перші прізвища»
     function initFirstSurnames() {
         const groups = {
             patronym: ["Від імені батька", "патроніми", ["Іваненко", "Петренко", "Михайленко", "Іванчук", "Петрук", "Грицюк", "Андрійчук", "Федорук"]],
@@ -250,7 +247,7 @@
         );
     }
 
-    // Блок 3: конструктор — суфікси
+    // блок 3: конструктор
     const SUFFIX_DEFS = [
         { id: "enko", label: "-енко", info: "Один із найпоширеніших суфіксів. Спочатку мав зменшувальне, пестливе значення й позначав дітей від імен батьків: Іваненко — «син Івана». Згодом втратив відтінок і став загальним засобом творення прізвищ." },
         { id: "uk", label: "-ук / -юк / -чук", info: "Поширені на західноукраїнських землях. Теж означали «дитина», «нащадок»: Петрук — син Петра, Гаврилюк — син Гаврила." },
@@ -260,7 +257,6 @@
         { id: "iv", label: "-ів / -їв", info: "Вказують на належність до особи чи роду: Тимків — із роду Тимка, Михайлів — син Михайла." }
     ];
 
-    // Блок 3: конструктор — корені
     const ROOTS = [
         { id: "ivan", label: "Іван", kind: "ім’я", note: "Особове ім’я, з єврейського «Бог милостивий».", combos: {
             enko: ["Іван", "енко", "син Івана"],
@@ -312,7 +308,6 @@
         } }
     ];
 
-    // Блок 3: конструктор прізвища
     function initBuilder() {
         const state = { root: ROOTS[0].id, suffix: SUFFIX_DEFS[0].id };
         const rootChips = $("#rootChips");
@@ -330,7 +325,7 @@
         function render() {
             const root = ROOTS.find((item) => item.id === state.root);
             const suffix = SUFFIX_DEFS.find((item) => item.id === state.suffix);
-            // Алгоритм «конструктор»: готова таблиця поєднань «корінь × суфікс»; якщо поєднання немає — показуємо «?».
+            // для пари «корінь + суфікс» є готове значення; якщо немає — загальне пояснення
             const combo = root.combos[suffix.id];
 
             $$(".chip", rootChips).forEach((chip) => chip.classList.toggle("active", chip.dataset.id === root.id));
@@ -374,7 +369,7 @@
         render();
     }
 
-    // Блок 4: карта суфіксів — групи
+    // блок 4: карта суфіксів
     const SUFFIX_GROUPS = [
         { id: "enko", label: "-енко", suffixes: ["-енко"], info: "Типові для Лівобережжя та центру України: Тимошенко, Олійченко, Кривенко." },
         { id: "uk", label: "-ук / -чук / -юк", suffixes: ["-ук", "-чук", "-юк"], info: "Західні та правобережні закінчення: Івасюк, Грицюк, Павлючук. На Галичині та Буковині — ще й форми на -як, -юк: Добряк, Рудюк." },
@@ -383,13 +378,11 @@
         { id: "none", label: "Без суфікса", suffixes: ["Без суфікса"], info: "Короткі прізвища лише з основою: Коваль, Бондар, Вовк, Мороз. Вони найближчі до слова, від якого походять." }
     ];
 
-    // Блок 4: частка суфікса в області
     function computeShares(group) {
         const totals = {};
         const part = {};
         surnames.forEach((item) => {
-            // Алгоритм «частка суфікса в області», формула (2.4): p(r) = Nгр(r) / N(r).
-            // У циклі додаємо носіїв до загальної суми області (totals), а якщо суфікс із вибраної групи — ще й до частини (part).
+            // формула (2.4): частка суфікса в області p(r) = Nгр(r) / N(r)
             const inGroup = group.suffixes.includes(item.suffix);
             Object.entries(item.regions).forEach(([regionId, value]) => {
                 totals[regionId] = (totals[regionId] || 0) + value;
@@ -406,7 +399,6 @@
         return shares;
     }
 
-    // Блок 4: кольори карти
     function rampColors() {
         return currentTheme() === "dark"
             ? { from: [30, 45, 74], to: [96, 165, 250] }
@@ -415,12 +407,11 @@
 
     function ramp(t) {
         const { from, to } = rampColors();
-        // Формула: C = round(C₁ + (C₂ − C₁) · t) — той самий лінійний перехід від світлого кольору до темного.
+        // формула (2.3): те саме змішування кольорів, що й на карті прізвищ
         const rgb = from.map((channel, i) => Math.round(channel + (to[i] - channel) * t));
         return `rgb(${rgb.join(", ")})`;
     }
 
-    // Блок 4: карта суфіксів
     function initSuffixMap() {
         const mapObject = $("#suffixMap");
         const chipsHost = $("#mapChips");
@@ -441,7 +432,6 @@
             .join("");
 
         function describeDefault() {
-            // Алгоритм «область із найбільшою часткою»: сортуємо за спаданням і беремо першу.
             const best = Object.entries(shares).sort((a, b) => b[1] - a[1])[0];
             readout.textContent = best
                 ? `Найбільша частка: ${regionNames[best[0]] || best[0]} — ${formatPercent(best[1])}%`
@@ -456,8 +446,7 @@
 
             regions.forEach((path) => {
                 const value = shares[path.id] || 0;
-                // Алгоритм «нормування мін–макс»: t = (p − min) / (max − min);
-                // найменша частка — найсвітліший колір, найбільша — найтемніший.
+                // нормуємо від мінімуму до максимуму: t = (p − min) / (max − min)
                 path.style.fill = ramp(max > min ? (value - min) / (max - min) : 0);
             });
 
@@ -495,7 +484,7 @@
         paint();
     }
 
-    // Блок 5: епохи — дані
+    // блок 5: епохи
     const EPOCHS = {
         pl: {
             label: "Польська доба",
@@ -550,7 +539,6 @@
         }
     };
 
-    // Блок 5: вкладки з епохами
     function initEpochs() {
         const enkoCount = surnames.filter((item) => item.suffix === "-енко").length;
 
@@ -580,7 +568,7 @@
         );
     }
 
-    // Блок 6: прізвища-образи (плитки) — дані
+    // блок 6: образи
     const TILE_CATEGORIES = {
         animals: { label: "Тварини й птахи", fallback: "Прізвисько за назвою тварини чи птаха — порівняння людини з твариною за повадками або рисами." },
         plants: { label: "Рослини й природа", fallback: "Прізвисько за назвою рослини чи природного явища — часто поетичне, пов’язане з місцем проживання або символікою." },
@@ -631,7 +619,6 @@
         return rankIndex.get(word.toLowerCase()) || null;
     }
 
-    // Блок 6: вибір групи і плитки
     function initTiles() {
         const catsHost = $("#tileCats");
         const grid = $("#tileGrid");
@@ -690,7 +677,7 @@
         renderDetail();
     }
 
-    // Блок 7: прізвища сьогодні
+    // блок 7: сучасність
     const MODERN_CARDS = [
         { ico: "1991", title: "Повернення автентичності", text: "Після 1991 року люди звертаються до органів реєстрації, щоб повернути історичну форму прізвища, замінюючи -ов, -ев на -енко, -ук, -чук." },
         { ico: "✎", title: "Зміна прізвища", text: "Позбутися радянського чи «іноземного» звучання (Смирнов → Мирний), уникнути комічного (Козел, Гусак, Бабій) або взяти подвійне прізвище: Шевченко-Литвин, Петренко-Савчук." },
@@ -708,7 +695,7 @@
             </div>`).join("");
     }
 
-    // Підсвічування кроку в меню і поява блоків при прокручуванні
+    // підсвітка кроку в меню і поява блоків
     function initScrollEffects() {
         const reveals = $$(".reveal");
         const stepLinks = $$("#stepNav a");
@@ -718,7 +705,6 @@
             return;
         }
 
-        // Алгоритм «поява блоків при прокручуванні»: IntersectionObserver спрацьовує, коли видно 6 % блока.
         const revealObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -728,8 +714,6 @@
         }, { threshold: 0.06 });
         reveals.forEach((element) => revealObserver.observe(element));
 
-        // Алгоритм «який крок підсвітити»: стежимо за вузькою смугою екрана (від 35 % до 40 % висоти);
-        // блок, що потрапив у смугу, стає активним кроком меню.
         const stepObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
@@ -740,7 +724,7 @@
         $$(".story-block[id]").forEach((block) => stepObserver.observe(block));
     }
 
-    // Запуск усіх блоків
+    // запуск
     initNameCards();
     initChristianNames();
     initNameToSurname();
